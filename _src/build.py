@@ -74,10 +74,10 @@ def redirects(ctx) -> dict:
     for old, new in moved.items():
         link = html.escape("/" + new)
         out[old + "index.html"] = (
-            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title>'
+            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page moved — {html.escape(ctx.settings["site_name"])}</title>'
             f'<meta name="robots" content="noindex"><link rel="canonical" href="{html.escape(seo.url(ctx, new))}">'
             f'<meta http-equiv="refresh" content="0; url={link}"><script>location.replace("{link}"+location.search'
-            f'+location.hash)</script></head><body><p><a href="{link}">This page has moved.</a></p></body></html>\n'
+            f'+location.hash)</script></head><body><h1>This page has moved</h1><p><a href="{link}">Go to the new address</a></p></body></html>\n'
         )
     return out
 
