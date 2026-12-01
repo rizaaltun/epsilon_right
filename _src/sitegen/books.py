@@ -149,7 +149,7 @@ def render(ctx, slug: str) -> tuple:
         f"{rail}</div></div></div></div></section><!--$--><!--/$--></main>"
     )
     extra = {"head_extra": samples.head_extra(ctx), "tail_extra": samples.tail_extra(ctx)} if english else {}
-    return path, shell.page(r, path, ctx.settings, seo.title_html(ctx, book, book["title"]), main,
+    return path, shell.page(r, path, ctx.settings, seo.title_html(ctx, book, book["title"], book.get("author", "")), main,
                             seo_html=seo.head_tags(ctx, book_seo(ctx, slug, path)), **extra)
 
 
@@ -236,5 +236,5 @@ def book_seo(ctx, slug: str, path: str):
     if ages:
         data["typicalAgeRange"] = ages
     crumbs = seo.breadcrumbs(ctx, [("Home", ""), ("Books", "books/"), (book["title"], path)])
-    return seo.Seo(path=path, title=seo.share_title(book, book["title"]), description=description, image=image, type="book",
+    return seo.Seo(path=path, title=seo.share_title(book, seo.byline_title(ctx, book["title"], book.get("author", ""))), description=description, image=image, type="book",
                    jsonld=[data, crumbs])

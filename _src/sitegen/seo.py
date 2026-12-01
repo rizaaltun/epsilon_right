@@ -118,12 +118,21 @@ def share_title(item: dict, name: str) -> str:
     return item.get("seo_title") or name
 
 
-def title_html(ctx, item: dict, name: str) -> str:
-    """<title>: the item's SEO title if set, else "<name> — <site name>", or just the
-    name when the site name would push it past TITLE_LIMIT characters."""
+def byline_title(ctx, name: str, byline: str = "") -> str:
+    """The name, or "<name> by <byline>" when "<name> — <site name>" is too long for a
+    title but that fits, so the title still differs from the page's <h1>."""
+    if not byline or len(f"{name} — {ctx.settings['site_name']}") <= TITLE_LIMIT:
+        return name
+    by = f"{name} by {byline}"
+    return by if len(by) <= TITLE_LIMIT else name
+
+
+def title_html(ctx, item: dict, name: str, byline: str = "") -> str:
+    """<title>: the item's SEO title if set, else "<name> — <site name>", or, when the
+    site name would push it past TITLE_LIMIT characters, byline_title()."""
     from .html import esc_title
     full = f"{name} — {ctx.settings['site_name']}"
-    return esc_title(item.get("seo_title") or (full if len(full) <= TITLE_LIMIT else name))
+    return esc_title(item.get("seo_title") or (full if len(full) <= TITLE_LIMIT else byline_title(ctx, name, byline)))
 
 
 def describe(item: dict, *fallbacks) -> str:
