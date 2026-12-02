@@ -402,21 +402,21 @@ def render(ctx) -> dict:
     newest = sorted(books, key=lambda b: _sort_key(_clean(b["title"])))
     newest.sort(key=lambda b: when[b["isbn"]], reverse=True)  # a stable sort keeps A–Z within a month
 
-    def heading(slug, name, n, cards=""):
+    def heading(slug, name, cards=""):
         return (f'<section class="pub" data-slug="{slug}" data-name="{esc(name)}" aria-labelledby="p-{slug}"{"" if cards else " hidden"}>'
-                f'<h2 id="p-{slug}">{esc(name)}<span>{n:,} {"title" if n == 1 else "titles"} · newest first</span></h2>'
+                f'<h2 id="p-{slug}">{esc(name)}</h2>'
                 f'<ul class="grid">{cards}</ul></section>')
 
     # "All" is one list of every imprint; an imprint's tab shows its own list.
     # Only the first books are in the page as cards; the script makes the rest
     # from the rows (#c-books) as the reader scrolls down to them.
     tabs = [f'<button class="tab" type="button" data-pub="all" aria-pressed="true">All<small>{len(books):,}</small></button>']
-    sections = [heading("all", "All imprints", len(books), "".join(_card(b, thumbs) for b in newest[:FIRST]))]
+    sections = [heading("all", "All books", "".join(_card(b, thumbs) for b in newest[:FIRST]))]
     for name in order:
         slug = _slug(name)
         tabs.append(f'<button class="tab" type="button" data-pub="{slug}" aria-pressed="false">{esc(name)}'
                     f'<small>{len(groups[name]):,}</small></button>')
-        sections.append(heading(slug, name, len(groups[name])))
+        sections.append(heading(slug, name))
     place = {name: i for i, name in enumerate(order)}
     rows = [_row(b, place[_clean(b["brand"])], thumbs) for b in newest]
 

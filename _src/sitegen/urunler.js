@@ -65,7 +65,6 @@
     return li;
   }
 
-  const totals = new Map(pubs.map((s) => [s, s.querySelector("h2 span").textContent]));
   const label = (o) => o.dataset.label;
   let active = "all", matches = [], made = 0;
 
@@ -104,15 +103,12 @@
       if (okQ && okSt && okPub) { anyCat++; b.cats.forEach((k) => catCount.set(k, (catCount.get(k) || 0) + 1)); }
       if (okQ && okCat && okPub) { stCount.set("", stCount.get("") + 1); stCount.set(b.st, stCount.get(b.st) + 1); }
     });
-    const narrowed = words.length || cat || st;
     let all = 0;
     hits.forEach((n) => { all += n; });
     hits.set(allSec, all);
     pubs.forEach((s) => {
-      const n = hits.get(s);
       s.hidden = true;
       s.querySelector(".grid").replaceChildren();
-      s.querySelector("h2 span").textContent = narrowed ? `${n.toLocaleString("en")} of ${totals.get(s)}` : totals.get(s);
     });
     made = 0;
     grow();
