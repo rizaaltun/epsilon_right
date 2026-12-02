@@ -232,12 +232,16 @@
     }, true);
     strip.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") over = true; });
     strip.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") over = false; });
-    // A logo reached with the Tab key comes into view and the strip waits.
+    // A logo reached with the Tab key comes into view and the strip waits. Not
+    // one the mouse or a finger pressed: moving it from under the pointer
+    // would lose the click.
     strip.addEventListener("focusin", (e) => {
+      if (!e.target.matches(":focus-visible")) return;
       focused = true;
       strip.scrollLeft = 0;
       const b = e.target.closest(".mark");
-      if (b) { x = b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2; slide(); }
+      // Not below 0: that would wrap round to a copy, and the logo itself would be out of sight.
+      if (b) { x = Math.max(0, b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2); slide(); }
     });
     strip.addEventListener("focusout", () => { focused = false; });
     addEventListener("resize", () => { measure(); slide(); });
