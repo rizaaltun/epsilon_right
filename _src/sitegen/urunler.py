@@ -1,0 +1,471 @@
+"""The catalogue (/international-catalogue/), in English: every book of the
+group's imprints, with its cover, grouped by imprint. A cap on each cover says
+whether the book is active or inactive. A click on a book opens a small card
+with its details. A small search box narrows the list; no links and no country
+picker: it is a catalogue to browse.
+
+The list and the classic details (author, imprint, category, binding, pages,
+size, publication date, language, original title, translators, illustrators,
+editors, cover) come from the group's B2B product XML, copied into
+content/urunler/b2b.json by _src/tools/urun_b2b.py together with each book's
+status from the group's list. The Turkish values are put into English here
+(CATEGORIES, BINDINGS, LANGUAGE_NAMES).
+
+For the books in the group's ONIX feed (content/urunler/onix.json, written by
+_src/tools/urun_onix.py) the feed's format, size, weight and date are used
+instead, and the card also has the description in English and Turkish. When a
+title is also on this site (same ISBN), its English title is shown.
+
+Covers: assets/images/urunler/<isbn>.webp thumbnails when they exist (made by
+_src/tools/urun_kapaklari.py), otherwise the cover on epsilonyayingrubu.com.
+"""
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+from . import seo, xlsx
+from .html import esc
+
+PATH = "international-catalogue/"
+LIST_FILE = PATH + "epsilon-publishing-group-catalogue.xlsx"  # the whole list, to download
+BUNDLE = "satis/assets/app.js"  # read by tools/urun_onix.py for correctly spelt names
+B2B = "_src/content/urunler/b2b.json"
+THUMBS = "assets/images/urunler"
+ONIX = "_src/content/urunler/onix.json"
+TITLES = "_src/content/urunler/titles.json"  # {isbn: title} chosen by hand, used as they are
+LOGO = "assets/images/epg-logo-en-white.svg"
+FORMATS = {"BB": "Hardback", "BC": "Paperback", "BE": "Spiral bound", "BH": "Board book", "BA": "Book"}
+LANGUAGES = {"tur": "Turkish", "eng": "English"}
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December"]
+STORE_COVER = "https://www.epsilonyayingrubu.com/Icerik/Gorsel/Urun/{isbn}.jpg"
+HERE = Path(__file__).resolve().parent
+
+# The B2B XML's bindings. Paper names typed into the binding field are left out ("").
+BINDINGS = {
+    "Karton Kapak": "Paperback", "Amerikan": "Paperback", "Amerikan Cilt": "Paperback",
+    "İplik - Amerikan": "Paperback, sewn", "İplik – Amerikan": "Paperback, sewn",
+    "Kulaklı Karton Kapak": "Paperback with flaps", "Kulaklı Amerikan": "Paperback with flaps",
+    "Kutulu Karton Kapak": "Paperback, boxed", "Fleksi Kapak": "Flexibound",
+    "Sert Kapak": "Hardback", "Ciltli": "Hardback", "Şömizli Sert Kapak": "Hardback with dust jacket",
+    "Board Book": "Board book", "Spiralli Kapak": "Spiral bound", "Tel Dikiş": "Saddle-stitched",
+    "A Bristol 230 gr.": "", "A Bristol 230 gr": "", "Mat Kuşe 350 gr.": "", "Snowbright 55gr": "",
+}
+LANGUAGE_NAMES = {
+    "Türkçe": "Turkish", "İngilizce": "English", "Türkçe - İngilizce": "Turkish & English",
+    "Fransızca": "French", "Almanca": "German", "İtalyanca": "Italian", "İspanyolca": "Spanish",
+    "Fince": "Finnish", "Tatarca": "Tatar", "Korece": "Korean", "Japonca": "Japanese",
+    "Osmanlıca": "Ottoman Turkish",
+}
+AUTHOR_WORDS = {"Kolektif": "Various authors", "Anonim": "Anonymous", "Yazar Yok": ""}
+
+# The catalogue's Turkish categories in English. An empty value leaves the tag out
+# (sales campaigns and series names, which aren't categories). A category missing
+# here is left out too, with a warning in the build output so it can be added.
+CATEGORIES = {
+    "Roman": "Fiction", "Türk Roman": "Turkish Fiction", "Aşk Romanları": "Romance",
+    "Tarihi Roman": "Historical Fiction", "Polisiye / Gerilim": "Crime & Thriller", "Gerilim": "Thriller",
+    "Gerilim/Korku": "Thriller & Horror", "Korku": "Horror", "Fantastik": "Fantasy", "Bilim Kurgu": "Science Fiction",
+    "Bilim Kurgu / Fantastik": "Science Fiction & Fantasy", "Öykü": "Short Stories", "Şiir": "Poetry",
+    "Deneme": "Essays", "Tiyatro": "Drama", "Edebiyat": "Literature", "Edebiyat İnceleme": "Literary Criticism",
+    "Mizah": "Humour", "Çizgi Roman": "Comics & Graphic Novels", "Manga": "Manga",
+    "Gençlik": "Young Adult", "Çocuk": "Children's", "Okul Öncesi": "Preschool",
+    "Uçan Fil Boardbook": "Board Books", "Masalperest Boardbook": "Board Books",
+    "Okuyan Koala Board Book": "Board Books",
+    "Psikoloji": "Psychology", "Psikiyatri": "Psychiatry", "Kişisel Gelişim": "Self-Help", "Sağlık": "Health",
+    "Beslenme": "Nutrition", "Annelik/Bebek Bakım/Eğitim": "Parenting", "Anne-Baba / Ebeveyn": "Parenting",
+    "Felsefe": "Philosophy", "Tarih": "History", "Sosyoloji": "Sociology", "Bilim": "Science",
+    "Araştırma /İnceleme": "Non-Fiction", "Kurgu Dışı": "Non-Fiction", "Ekonomi / Yönetim": "Business & Economics",
+    "Anı": "Memoir", "Biyografi / Otobiyografi": "Biography & Autobiography", "Sanat": "Art",
+    "İllüstrasyon": "Illustration", "Sinema": "Film", "Müzik": "Music", "Mitoloji": "Mythology",
+    "Popüler Kültür": "Popular Culture", "Yeme / İçme": "Food & Drink", "Yemek": "Cookery", "Hobi": "Hobbies",
+    "Yan Boyama": "Sprayed Edges Edition", "Board Book": "Board Books",
+    "Polisiye/Gizem": "Crime & Mystery", "Medya/İletişim": "Media & Communication", "Gezi": "Travel",
+    "Siyaset": "Politics", "Teknoloji": "Technology", "Sanat Tarihi": "Art History",
+    "Kategori Yok": "", "Sömestr": "", "8 Mart Kitapları": "", "SETLER": "", "Saftirik": "",
+    "Hayatı Anlamak Serisi": "", "Nihan Kaya Üçleme": "", "Odyssey Kitapları": "", "Warcraft Serisi": "",
+    "Briar Kampüsü Serisi": "", "Okuyan Us": "", "Hareketli Liste": "",
+}
+_AGES = [(re.compile(r"(\d+)\s*-\s*(\d+)\s*Yaş"), "Ages {0}–{1}"),
+         (re.compile(r"(\d+)\s*Yaş Üstü"), "Ages {0}+"),
+         (re.compile(r"(\d+)\s*\+"), "Ages {0}+")]
+
+_LIST_START = re.compile(r'\[\{isbn:"\d{13}"')  # the book list in the /satis/ bundle
+_ORDER = "0123456789aâbcçdefgğhıiîjklmnoöpqrsştuûüvwxyz"
+_ASCII = str.maketrans("çğıöşüâîûÇĞİÖŞÜÂÎÛ", "cgiosuaiuCGIOSUAIU")
+_warned = set()
+
+
+def catalogue(root: Path) -> list:
+    """The page's books: every book in content/urunler/b2b.json (written by
+    tools/urun_b2b.py from the group's B2B XML and list), each a dict with isbn,
+    status (active / inactive), title, author, brand (the imprint), category,
+    pages, cover and the other details the XML gives. [] when the file is missing."""
+    path = root / B2B
+    if not path.exists():
+        return []
+    books = []
+    for isbn, rec in json.loads(path.read_text(encoding="utf-8")).get("books", {}).items():
+        if re.fullmatch(r"\d{13}", isbn) and rec.get("title") and rec.get("imprint"):
+            books.append(dict(rec, isbn=isbn, brand=rec["imprint"]))
+    return books
+
+
+def tr_lower(text: str) -> str:
+    return text.replace("İ", "i").replace("I", "ı").lower()
+
+
+def _clean(value) -> str:
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+CUT_AT = 50  # the group's system cuts titles here
+FIRST = 200  # cards in the page itself; the script adds the rest as the reader scrolls (urunler.js)
+_TITLE_FOLD = str.maketrans("çğıöşüâîûÇĞİÖŞÜÂÎÛ’‘", "cgiosuaiuCGIOSUAIU''")
+_BINDING = re.compile(r"\s*(?:-\s*|\(\s*)(Sert|Karton)\s+(k\w*)\)?$", re.I)
+_SMALL_WORDS = {"ve", "ile", "veya", "ya", "da", "de", "ki", "mi", "mı", "mu", "mü"}
+_ACRONYMS = {"EMDR", "ABD", "DNA", "NLP", "DEHB", "OKB", "ADHD", "TED"}
+
+
+def _tidy_title(title: str) -> str:
+    """A title typed in capitals ("AİLE ÇEVRESİ") written like the others."""
+    letters = re.sub(r"[\W\d_]", "", title)
+    if len(letters) < 4 or not letters.isupper():
+        return title
+    words = []
+    for i, (word, upper) in enumerate(zip(tr_lower(title).split(" "), title.split(" "))):
+        if re.sub(r"\W", "", upper) in _ACRONYMS:
+            words.append(upper)
+            continue
+        if i and word in _SMALL_WORDS:
+            words.append(word)
+            continue
+        m = re.match(r"(\W*)(\w)(.*)", word)
+        words.append(m.group(1) + {"i": "İ", "ı": "I"}.get(m.group(2), m.group(2).upper()) + m.group(3) if m else word)
+    return " ".join(words)
+
+
+def _full_title(title: str, sources: list, cut: bool = False) -> str:
+    """A title cut short ("…Kapitalizmin Kısa Tar") finished from the book's
+    title on the store or in the feed (tools/urun_b2b.py and urun_onix.py keep them).
+    A cut "(Sert K" becomes "(Sert Kapak)". A title cut at the limit that no
+    source has in full ends with "…"."""
+    if len(title) < CUT_AT - 6:
+        return title
+    tail = title.translate(_TITLE_FOLD).lower()[-14:]
+    whole = False  # a source that ends where the title ends, and isn't cut itself
+    for source in sources:
+        source = _clean(source)
+        folded = source.translate(_TITLE_FOLD).lower()
+        at = folded.find(tail)
+        if at < 0 or folded.find(tail, at + 1) >= 0:
+            continue
+        if source[at + len(tail):].strip():
+            return title + source[at + len(tail):]
+        whole = whole or len(source) < CUT_AT - 1
+    if whole:
+        return title
+    binding = _BINDING.search(title)
+    if binding and "kapak".startswith(binding.group(2).lower()):
+        return f"{title[:binding.start()].rstrip()} ({binding.group(1).capitalize()} Kapak)"
+    if (cut or len(title) >= CUT_AT) and not re.search(r"[).?!…]$", title):
+        return title.rstrip(" -–:,") + "…"
+    return title
+
+
+def _authors(value) -> str:
+    names = (AUTHOR_WORDS.get(_clean(a), _clean(a)) for a in str(value or "").split(","))
+    return ", ".join(dict.fromkeys(n for n in names if n))
+
+
+def _english(table: dict, value: str, what: str) -> str:
+    value = _clean(value)
+    if not value or value in table:
+        return table.get(value, "")
+    if (what, value) not in _warned:
+        _warned.add((what, value))
+        print(f"warning: catalogue {what} {value!r} has no English name in sitegen/urunler.py; left out",
+              file=sys.stderr)
+    return ""
+
+
+def _category(name: str) -> str:
+    if name in CATEGORIES:
+        return CATEGORIES[name]
+    for pattern, label in _AGES:
+        match = pattern.fullmatch(name)
+        if match:
+            return label.format(*match.groups())
+    if name not in _warned:
+        _warned.add(name)
+        print(f"warning: /urunler/ category {name!r} has no English name in sitegen/urunler.py; left out",
+              file=sys.stderr)
+    return ""
+
+
+def _categories(value) -> str:
+    parts = (_category(_clean(c)) for c in str(value or "").split(",") if _clean(c))
+    return " · ".join(dict.fromkeys(p for p in parts if p))
+
+
+def _sort_key(title: str) -> list:
+    """Turkish alphabetical order (ç after c, ı before i …), ignoring punctuation."""
+    low = title.replace("I", "ı").replace("İ", "i").lower()
+    return [_ORDER.index(c) if c in _ORDER else (-1 if c.isspace() else 200 + ord(c))
+            for c in low if c in _ORDER or c.isspace() or c.isalpha()]
+
+
+def _slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.translate(_ASCII).lower()).strip("-")
+
+
+def _see_through(path: Path) -> bool:
+    """Whether a WebP has transparency: the cover tool makes a 3D mock-up's white
+    background transparent, and such a picture brings its own shadow."""
+    head = path.read_bytes()[:64]
+    return head[12:16] == b"VP8X" and bool(head[20] & 0x10) or b"ALPH" in head
+
+
+def _cover(book: dict, thumbs: set) -> str:
+    isbn = book["isbn"]
+    if isbn in thumbs:
+        return f"/{THUMBS}/{isbn}.webp"
+    cover = book.get("cover")
+    if not cover:
+        return ""
+    return cover if re.match(r"https?://", cover) else STORE_COVER.format(isbn=isbn)
+
+
+def _onix(root: Path) -> dict:
+    path = root / ONIX
+    return json.loads(path.read_text(encoding="utf-8")).get("books", {}) if path.exists() else {}
+
+
+def _size(feed: dict) -> str:
+    sides = [feed.get("width"), feed.get("height")]
+    if not all(sides):
+        return ""
+    if feed.get("thickness"):
+        sides.append(feed["thickness"])
+    return " × ".join(str(s) for s in sides) + " mm"
+
+
+def _texts(books: list, feed_books: dict) -> dict:
+    """{isbn: {"en": [...], "tr": [...]}}: the description paragraphs from the
+    feed (the Turkish one written properly, see tools/urun_onix.py)."""
+    out = {}
+    for book in books:
+        feed = feed_books.get(book["isbn"], {})
+        texts = {"en": [_clean(p) for p in feed.get("description") or [] if _clean(p)],
+                 "tr": [_clean(p) for p in feed.get("description_tr") or [] if _clean(p)]}
+        texts = {k: v for k, v in texts.items() if v}
+        if texts:
+            out[book["isbn"]] = texts
+    return dict(sorted(out.items()))
+
+
+def _details(ctx, books: list, feed_books: dict) -> dict:
+    """{isbn: the card's details}. Keys are short because every book has them:
+    t English title, c category, f format, p pages, s size, w weight,
+    pd publication date, l language, ot original title, ol original language,
+    tr translators, il illustrators, ed editors. The feed's format, size,
+    weight and date come first; names come from the B2B XML, which spells them
+    with their Turkish letters. The descriptions are in a file of their own (_texts)."""
+    site = {}
+    for site_book in ctx.books.values():
+        isbn = re.sub(r"\D", "", str(site_book.get("isbn") or ""))
+        if isbn:
+            site[isbn] = site_book
+    out = {}
+    for book in books:
+        isbn, feed, own = book["isbn"], feed_books.get(book["isbn"], {}), site.get(book["isbn"], {})
+        card = {}
+        title = _clean(own.get("english_title"))
+        if title and title != _clean(own.get("title")):
+            card["t"] = title
+        card["c"] = _categories(book.get("category"))
+        card["f"] = FORMATS.get(feed.get("form"), "") or _english(BINDINGS, book.get("binding"), "binding")
+        pages = feed.get("pages") or book.get("pages")
+        card["p"] = str(pages) if isinstance(pages, int) and pages > 0 else ""
+        sides = book.get("size") or []
+        card["s"] = _size(feed) or (" × ".join(str(s) for s in sides) + " mm" if len(sides) == 2 else "")
+        card["w"] = f'{feed["weight"]} g' if feed.get("weight") else ""
+        year, _, month = str(feed.get("published") or book.get("published") or "").partition("-")
+        card["pd"] = f"{MONTHS[int(month) - 1]} {year}" if month.isdigit() and 1 <= int(month) <= 12 else year
+        language = _english(LANGUAGE_NAMES, book.get("language"), "language")
+        card["l"] = LANGUAGES.get(feed.get("language"), "") or language
+        original = _clean(book.get("original_title"))
+        card["ot"] = original if original and original.casefold() != _clean(book["title"]).casefold() else ""
+        original_language = _english(LANGUAGE_NAMES, book.get("original_language"), "language")
+        card["ol"] = original_language if original_language not in ("", card["l"]) else ""
+        card["tr"] = book.get("translators") or feed.get("translators") or []
+        card["il"] = book.get("illustrators") or feed.get("illustrators") or []
+        card["ed"] = book.get("editors") or feed.get("editors") or []
+        out[isbn] = {k: v for k, v in card.items() if v}
+    return dict(sorted(out.items()))
+
+
+def _card(book: dict, thumbs: dict) -> str:
+    title = _clean(book["title"])
+    cover = _cover(book, thumbs)
+    kind = "cv mock" if thumbs.get(book["isbn"]) else "cv"
+    # The cap on the cover: whether the book is active or inactive in the group's list.
+    cap = ('<span class="tag off">Inactive</span>' if book.get("status") == "inactive"
+           else '<span class="tag">Active</span>')
+    art = (f'<span class="{kind}">{cap}<img src="{esc(cover)}" alt="" loading="lazy" decoding="async"></span>' if cover
+           else f'<span class="cv none" data-t="{esc(title)}">{cap}</span>')
+    return (f'<li><button class="bk" type="button" data-isbn="{book["isbn"]}">{art}<b>{esc(title)}</b>'
+            f'<span class="au">{esc(_authors(book.get("author")))}</span></button></li>')
+
+
+def _row(book: dict, index: int, thumbs: dict) -> list:
+    """A book for the script, which makes its card the way _card does:
+    [ISBN, title, author, imprint (its place in the page), flags, cover].
+    Flags: 1 inactive, 2 a 3D mock-up. Cover: 1 our thumbnail, 0 none, else its address."""
+    cover = _cover(book, thumbs)
+    flags = (1 if book.get("status") == "inactive" else 0) | (2 if cover and thumbs.get(book["isbn"]) else 0)
+    return [book["isbn"], _clean(book["title"]), _authors(book.get("author")), index, flags,
+            1 if book["isbn"] in thumbs else cover or 0]
+
+
+def render(ctx) -> dict:
+    """{path: text}: the page and its descriptions file, or {} when there is no
+    book list (content/urunler/b2b.json)."""
+    books = catalogue(Path(ctx.root))
+    if not books:
+        return {}
+    feed_books = _onix(Path(ctx.root))
+    chosen = Path(ctx.root, TITLES)
+    chosen = json.loads(chosen.read_text(encoding="utf-8")) if chosen.exists() else {}
+    for book in books:
+        sources = (book.get("titles") or []) + (feed_books.get(book["isbn"], {}).get("titles") or [])
+        book["title"] = _clean(chosen.get(book["isbn"])) or _tidy_title(
+            _full_title(_clean(book["title"]), sources, book.get("cut", False)))
+    thumbs = {p.stem: _see_through(p) for p in Path(ctx.root, THUMBS).glob("*.webp")}
+    groups = {}
+    for book in books:
+        groups.setdefault(_clean(book["brand"]), []).append(book)
+    order = sorted(groups, key=lambda name: (-len(groups[name]), _sort_key(name)))
+
+    tabs = [f'<button class="tab" type="button" data-pub="all" aria-pressed="true">All<small>{len(books):,}</small></button>']
+    sections, rows, left = [], [], FIRST
+    for index, name in enumerate(order):
+        items = sorted(groups[name], key=lambda b: _sort_key(_clean(b["title"])))
+        slug = _slug(name)
+        tabs.append(f'<button class="tab" type="button" data-pub="{slug}" aria-pressed="false">{esc(name)}'
+                    f'<small>{len(items):,}</small></button>')
+        # Only the first books are in the page as cards; the script makes the
+        # rest from the rows below as the reader scrolls down to them.
+        first, left = items[:left], left - len(items[:left])
+        sections.append(
+            f'<section class="pub" data-slug="{slug}" data-name="{esc(name)}" aria-labelledby="p-{slug}"{"" if first else " hidden"}>'
+            f'<h2 id="p-{slug}">{esc(name)}<span>{len(items):,} {"title" if len(items) == 1 else "titles"}</span></h2>'
+            f'<ul class="grid">{"".join(_card(b, thumbs) for b in first)}</ul></section>'
+        )
+        rows += [_row(b, index, thumbs) for b in items]
+
+    total, imprints = f"{len(books):,}", len(order)
+    inactive = sum(1 for b in books if b.get("status") == "inactive")
+    description = (f"{total} Turkish editions from {imprints} imprints of Epsilon Publishing Group, "
+                   "with their covers and bibliographic details. Click a book for its details.")
+    title = f"International Catalogue — {ctx.settings['site_name']}"
+    canonical = seo.url(ctx, PATH)
+    details = _details(ctx, books, feed_books)
+    notes = json.dumps(details, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    rows = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    # The category picker: every category a book has, ages first (youngest first), then A–Z.
+    tally = {}
+    for card in details.values():
+        for name in filter(None, card.get("c", "").split(" · ")):
+            tally[name] = tally.get(name, 0) + 1
+    def by_age(name):
+        age = re.match(r"Ages (\d+)", name)
+        return (0, int(age.group(1)), name) if age else (1, 0, name.lower())
+    cat_options = "".join(f'<option value="{esc(n)}" data-label="{esc(n)}">{esc(n)} ({tally[n]:,})</option>' for n in sorted(tally, key=by_age))
+    filters = (
+        '<div class="bar picks">'
+        '<div class="pick"><label for="f-cat">Category</label><select id="f-cat">'
+        f'<option value="" data-label="All categories">All categories ({len(books):,})</option>{cat_options}</select>'
+        '<button class="clr" type="button" aria-label="Clear the category" hidden><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>'
+        '<div class="pick"><label for="f-st">Status</label><select id="f-st">'
+        f'<option value="" data-label="Any status">Any status ({len(books):,})</option>'
+        f'<option value="active" data-label="Active">Active ({len(books) - inactive:,})</option>'
+        f'<option value="inactive" data-label="Inactive">Inactive ({inactive:,})</option></select>'
+        '<button class="clr" type="button" aria-label="Clear the status" hidden><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>'
+        '<form class="find" role="search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">'
+        '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+        '<path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+        '<input id="q" type="search" placeholder="Search title, author, ISBN" aria-label="Search by title, author or ISBN"'
+        ' autocomplete="off" spellcheck="false" enterkeyhint="search"></form></div>'
+    )
+    # The descriptions are most of the data, so the page fetches them after it has loaded.
+    texts = json.dumps(_texts(books, feed_books), ensure_ascii=False, separators=(",", ":")) + "\n"
+    texts_url = f"/{PATH}texts.json?v={hashlib.sha1(texts.encode('utf-8')).hexdigest()[:10]}"
+    css = (HERE / "urunler.css").read_text(encoding="utf-8")
+    js = (HERE / "urunler.js").read_text(encoding="utf-8")
+    page = (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f"<title>{esc(title)}</title>"
+        f'<meta name="description" content="{esc(description)}">'
+        f'<link rel="canonical" href="{esc(canonical)}">'
+        '<meta property="og:type" content="website">'
+        f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">'
+        f'<meta property="og:url" content="{esc(canonical)}">\n'
+        '<link rel="preconnect" href="https://fonts.googleapis.com">'
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&display=swap">\n'
+        f"<style>{css}</style></head><body>\n"
+        f'<header class="mast"><img src="/{LOGO}" alt="Epsilon Publishing Group" width="116" height="50"></header>\n'
+        '<div class="hero"><p class="eyebrow">Epsilon Publishing Group</p><h1>Catalogue</h1>'
+        f'<a class="dl" href="/{LIST_FILE}" download><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">'
+        '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+        'Download the full list</a></div>\n'
+        '<div class="tabs"><div class="bar"><span class="lab" aria-hidden="true">Imprints</span><div class="row">'
+        '<button class="sc l" type="button" aria-label="Earlier imprints" hidden><svg viewBox="0 0 24 24" width="26" height="26"'
+        ' aria-hidden="true"><path d="M14 7l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>'
+        f'<nav class="pubs" aria-label="Imprints">{"".join(tabs)}</nav>'
+        '<button class="sc r" type="button" aria-label="More imprints" hidden><svg viewBox="0 0 24 24" width="26" height="26"'
+        ' aria-hidden="true"><path d="M10 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>'
+        f'</div>{filters}</div>\n'
+        f'<main id="katalog" data-texts="{texts_url}" data-thumbs="/{THUMBS}/"><p class="empty" id="empty" hidden></p>'
+        f'{"".join(sections)}<div id="more"></div></main>\n'
+        '<footer class="foot">Epsilon Publishing Group</footer>\n'
+        '<dialog id="card" aria-labelledby="c-title"><div class="sheet">'
+        '<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">'
+        '<path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>'
+        '<div class="c-cover"><img id="c-img" alt=""><span id="c-none" class="cv none" hidden></span></div>'
+        '<div class="c-body"><h2 id="c-title"></h2><p class="c-au" id="c-au"></p>'
+        '<dl id="c-facts"></dl><div class="c-desc" id="c-desc" hidden><div class="c-dh"><h3>About the book</h3>'
+        '<div class="langs" id="c-langs" role="group" aria-label="Language of the description">'
+        '<button type="button" data-lang="en" aria-pressed="true">English</button>'
+        '<button type="button" data-lang="tr" aria-pressed="false" lang="tr">Türkçe</button></div></div><div id="c-text"></div>'
+        '<button class="more" id="c-more" type="button" hidden>Read more</button></div></div>'
+        '<div class="c-nav"><button id="c-prev" type="button">← Previous book</button>'
+        '<button id="c-next" type="button">Next book →</button></div></div></dialog>\n'
+        f'<script type="application/json" id="c-books">{rows}</script>\n'
+        f'<script type="application/json" id="c-notes">{notes}</script>\n'
+        f"<script>{js}</script></body></html>\n"
+    )
+    return {PATH + "index.html": page, PATH + "texts.json": texts, LIST_FILE: _workbook(books, details, order, groups)}
+
+
+def _workbook(books: list, details: dict, order: list, groups: dict) -> bytes:
+    """The whole list as an Excel file, in the page's order, with the card's details."""
+    header = ["ISBN", "Title", "English title", "Author", "Imprint", "Category", "Format", "Pages", "Size",
+              "Published", "Language", "Original title", "Original language", "Translator", "Illustrator", "Status"]
+    rows = []
+    for name in order:
+        for book in sorted(groups[name], key=lambda b: _sort_key(_clean(b["title"]))):
+            card = details.get(book["isbn"], {})
+            rows.append([
+                book["isbn"], _clean(book["title"]), card.get("t", ""), _authors(book.get("author")), name,
+                card.get("c", "").replace(" · ", ", "), card.get("f", ""), int(card["p"]) if card.get("p") else "",
+                card.get("s", ""), card.get("pd", ""), card.get("l", ""), card.get("ot", ""), card.get("ol", ""),
+                ", ".join(card.get("tr", [])), ", ".join(card.get("il", [])),
+                "Inactive" if book.get("status") == "inactive" else "Active",
+            ])
+    widths = [16, 46, 32, 26, 20, 28, 16, 7, 16, 14, 12, 36, 16, 26, 22, 10]
+    return xlsx.workbook("Catalogue", header, rows, widths)
