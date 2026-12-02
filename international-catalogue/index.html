@@ -37,15 +37,14 @@ h1{margin:0 0 18px;font:400 clamp(44px,6.4vw,84px)/1 var(--serif);letter-spacing
 .bar>.lab{margin-right:-14px}
 .clr{flex:none;align-self:center;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;transition:background .2s}
 .clr:hover{background:#b4531e}
-.marks{overflow:hidden;padding:18px 0;border-top:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
-.track{display:flex;width:max-content;animation:marks 70s linear infinite}
-.marks:hover .track,.marks:focus-within .track{animation-play-state:paused}
+.marks{overflow:hidden;padding:18px 0;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;border-top:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+.marks.held{cursor:grabbing}
+.track{display:flex;width:max-content;will-change:transform}
 .set{display:flex;align-items:center}
 .mark{display:flex;align-items:center;justify-content:center;height:60px;padding:0 34px;transition:transform .25s}
 .mark:hover{transform:scale(1.07)}
-.mark img{display:block}
+.mark img{display:block;pointer-events:none;-webkit-user-drag:none}
 .mark .nm{font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-@keyframes marks{to{transform:translateX(-33.3333%)}}
 .pick select{min-width:0;max-width:260px;padding:7px 20px 7px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%23151515' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0 center/16px;color:var(--ink);font:13px var(--sans);-webkit-appearance:none;appearance:none;cursor:pointer;transition:border-color .2s}
 .pick select:focus{outline:none;border-bottom-color:var(--ink)}
 .pick select.on{border-bottom-color:var(--ink);font-weight:600}
@@ -136,7 +135,7 @@ dialog{width:100%;max-height:92dvh;margin:auto 0 0;border-radius:16px 16px 0 0}
 .c-cover img{max-height:280px}
 .c-nav{margin-top:6px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.track{animation:none}.marks{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}.set+.set{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="mast"><img src="/assets/images/epg-logo-en-white.svg" alt="Epsilon Publishing Group" width="116" height="50"></header>
 <div class="hero"><p class="eyebrow">Epsilon Publishing Group</p><h1><a class="home" href="/international-catalogue/" title="Show every imprint">Catalogue</a></h1><a class="dl" href="/international-catalogue/epsilon-publishing-group-catalogue.xlsx" download><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Download the full list</a></div>
@@ -326,6 +325,74 @@ dialog{width:100%;max-height:92dvh;margin:auto 0 0;border-radius:16px 16px 0 0}
       scrollTo({ top, behavior: motion() });
     });
   }));
+
+  // The strip moves by itself (not for readers who asked their device for less
+  // motion) and can be pulled sideways with the mouse or a finger; let go with
+  // a flick and it glides on, then carries on by itself. It stops while the
+  // mouse is on it. The logos are there three times, so it never runs out.
+  {
+    const strip = document.querySelector(".marks"), track = strip.querySelector(".track");
+    const SPEED = 30, calm = matchMedia("(prefers-reduced-motion:reduce)"); // pixels a second
+    let width = 0, x = 0, speed = 0, hold = null, pulled = false, over = false, focused = false, rest = 0, last = 0;
+    const measure = () => { width = track.firstElementChild.getBoundingClientRect().width; };
+    const slide = () => {
+      if (width) x = ((x % width) + width) % width;
+      track.style.transform = `translate3d(${-x}px,0,0)`;
+    };
+    function tick(now) {
+      const dt = Math.min(64, now - (last || now)) / 1000;
+      last = now;
+      if (!hold) {
+        if (Math.abs(speed) > 8) { x += speed * dt; speed *= Math.pow(0.04, dt); rest = now + 1200; }
+        else if (!over && !focused && now > rest && !calm.matches) x += SPEED * dt;
+        slide();
+      }
+      requestAnimationFrame(tick);
+    }
+    strip.addEventListener("pointerdown", (e) => {
+      if (e.button) return;
+      hold = { id: e.pointerId, from: e.clientX, x, at: e.clientX, t: e.timeStamp };
+      pulled = false; speed = 0;
+    });
+    addEventListener("pointermove", (e) => {
+      if (!hold || e.pointerId !== hold.id) return;
+      const moved = e.clientX - hold.from;
+      if (!pulled && Math.abs(moved) > 6) {
+        pulled = true;
+        strip.classList.add("held");
+        try { strip.setPointerCapture(e.pointerId); } catch (err) { /* the pointer is already gone */ }
+      }
+      if (!pulled) return;
+      speed = -(e.clientX - hold.at) / Math.max(1, e.timeStamp - hold.t) * 1000;
+      hold.at = e.clientX; hold.t = e.timeStamp;
+      x = hold.x - moved;
+      slide();
+    });
+    const letGo = (e) => {
+      if (!hold || e.pointerId !== hold.id) return;
+      if (!pulled || e.timeStamp - hold.t > 90) speed = 0; // held still before letting go: no glide
+      hold = null; rest = performance.now() + 1200;
+      strip.classList.remove("held");
+    };
+    addEventListener("pointerup", letGo);
+    addEventListener("pointercancel", letGo);
+    strip.addEventListener("click", (e) => { // a pull is not a click on the logo under it
+      if (pulled) { e.preventDefault(); e.stopImmediatePropagation(); pulled = false; }
+    }, true);
+    strip.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") over = true; });
+    strip.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") over = false; });
+    // A logo reached with the Tab key comes into view and the strip waits.
+    strip.addEventListener("focusin", (e) => {
+      focused = true;
+      strip.scrollLeft = 0;
+      const b = e.target.closest(".mark");
+      if (b) { x = b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2; slide(); }
+    });
+    strip.addEventListener("focusout", () => { focused = false; });
+    addEventListener("resize", () => { measure(); slide(); });
+    measure();
+    requestAnimationFrame(tick);
+  }
   [catPick, stPick].forEach((p) => {
     p.addEventListener("change", () => { apply(); remember(); toTop(); });
     // The × next to a picker takes its choice away.
