@@ -176,6 +176,74 @@
       scrollTo({ top, behavior: motion() });
     });
   }));
+
+  // The strip moves by itself (not for readers who asked their device for less
+  // motion) and can be pulled sideways with the mouse or a finger; let go with
+  // a flick and it glides on, then carries on by itself. It stops while the
+  // mouse is on it. The logos are there three times, so it never runs out.
+  {
+    const strip = document.querySelector(".marks"), track = strip.querySelector(".track");
+    const SPEED = 30, calm = matchMedia("(prefers-reduced-motion:reduce)"); // pixels a second
+    let width = 0, x = 0, speed = 0, hold = null, pulled = false, over = false, focused = false, rest = 0, last = 0;
+    const measure = () => { width = track.firstElementChild.getBoundingClientRect().width; };
+    const slide = () => {
+      if (width) x = ((x % width) + width) % width;
+      track.style.transform = `translate3d(${-x}px,0,0)`;
+    };
+    function tick(now) {
+      const dt = Math.min(64, now - (last || now)) / 1000;
+      last = now;
+      if (!hold) {
+        if (Math.abs(speed) > 8) { x += speed * dt; speed *= Math.pow(0.04, dt); rest = now + 1200; }
+        else if (!over && !focused && now > rest && !calm.matches) x += SPEED * dt;
+        slide();
+      }
+      requestAnimationFrame(tick);
+    }
+    strip.addEventListener("pointerdown", (e) => {
+      if (e.button) return;
+      hold = { id: e.pointerId, from: e.clientX, x, at: e.clientX, t: e.timeStamp };
+      pulled = false; speed = 0;
+    });
+    addEventListener("pointermove", (e) => {
+      if (!hold || e.pointerId !== hold.id) return;
+      const moved = e.clientX - hold.from;
+      if (!pulled && Math.abs(moved) > 6) {
+        pulled = true;
+        strip.classList.add("held");
+        try { strip.setPointerCapture(e.pointerId); } catch (err) { /* the pointer is already gone */ }
+      }
+      if (!pulled) return;
+      speed = -(e.clientX - hold.at) / Math.max(1, e.timeStamp - hold.t) * 1000;
+      hold.at = e.clientX; hold.t = e.timeStamp;
+      x = hold.x - moved;
+      slide();
+    });
+    const letGo = (e) => {
+      if (!hold || e.pointerId !== hold.id) return;
+      if (!pulled || e.timeStamp - hold.t > 90) speed = 0; // held still before letting go: no glide
+      hold = null; rest = performance.now() + 1200;
+      strip.classList.remove("held");
+    };
+    addEventListener("pointerup", letGo);
+    addEventListener("pointercancel", letGo);
+    strip.addEventListener("click", (e) => { // a pull is not a click on the logo under it
+      if (pulled) { e.preventDefault(); e.stopImmediatePropagation(); pulled = false; }
+    }, true);
+    strip.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") over = true; });
+    strip.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") over = false; });
+    // A logo reached with the Tab key comes into view and the strip waits.
+    strip.addEventListener("focusin", (e) => {
+      focused = true;
+      strip.scrollLeft = 0;
+      const b = e.target.closest(".mark");
+      if (b) { x = b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2; slide(); }
+    });
+    strip.addEventListener("focusout", () => { focused = false; });
+    addEventListener("resize", () => { measure(); slide(); });
+    measure();
+    requestAnimationFrame(tick);
+  }
   [catPick, stPick].forEach((p) => {
     p.addEventListener("change", () => { apply(); remember(); toTop(); });
     // The × next to a picker takes its choice away.
