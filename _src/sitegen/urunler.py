@@ -33,6 +33,11 @@ LIST_FILE = PATH + "epsilon-publishing-group-catalogue.xlsx"  # the whole list, 
 BUNDLE = "satis/assets/app.js"  # read by tools/urun_onix.py for correctly spelt names
 B2B = "_src/content/urunler/b2b.json"
 THUMBS = "assets/images/urunler"
+LOGOS = "assets/images/imprints"  # <imprint slug>.webp, made by tools/urun_logolari.py
+# The group's order of its imprints: the logos in the strip and the tabs;
+# an imprint not in it comes after them.
+LOGO_ORDER = ["epsilon-yayinevi", "nemesis-kitap", "okuyan-us-yayinlari", "kafka-kitap", "barometre", "diplomat",
+              "nora-kitap", "serenad-yayinevi", "ucan-fil-yayinlari", "masalperest", "okuyan-koala", "senpai"]
 ONIX = "_src/content/urunler/onix.json"
 TITLES = "_src/content/urunler/titles.json"  # {isbn: title} chosen by hand, used as they are
 LOGO = "assets/images/epg-logo-en-white.svg"
@@ -221,6 +226,38 @@ def _slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.translate(_ASCII).lower()).strip("-")
 
 
+def _webp_size(path: Path) -> tuple:
+    """(width, height) of a WebP picture, read from its header."""
+    head = path.read_bytes()[:30]
+    kind = head[12:16]
+    if kind == b"VP8X":
+        return 1 + int.from_bytes(head[24:27], "little"), 1 + int.from_bytes(head[27:30], "little")
+    if kind == b"VP8L":
+        bits = int.from_bytes(head[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    return int.from_bytes(head[26:28], "little") & 0x3FFF, int.from_bytes(head[28:30], "little") & 0x3FFF
+
+
+def _strip(root: Path, names: list) -> str:
+    """The imprints' logos moving across the page; a logo opens its imprint's tab.
+    The set is there three times, so the strip never runs out on a wide screen;
+    only the first is read out and reached with the keyboard."""
+    def mark(name, copy):
+        slug = _slug(name)
+        path = root / LOGOS / f"{slug}.webp"
+        if path.exists():
+            w, h = _webp_size(path)
+            inner = f'<img src="/{LOGOS}/{slug}.webp" alt="" width="{w // 2}" height="{h // 2}">'
+        else:
+            inner = f'<span class="nm">{esc(name)}</span>'
+        attrs = ' tabindex="-1"' if copy else f' aria-label="{esc(name)}"'
+        return f'<button class="mark" type="button" data-pub="{slug}"{attrs}>{inner}</button>'
+    hide = ' aria-hidden="true"'
+    sets = [f'<div class="set"{hide if copy else ""}>{"".join(mark(n, copy) for n in names)}</div>'
+            for copy in (False, True, True)]
+    return f'<div class="marks" role="group" aria-label="Imprint logos"><div class="track">{"".join(sets)}</div></div>\n'
+
+
 def _see_through(path: Path) -> bool:
     """Whether a WebP has transparency: the cover tool makes a 3D mock-up's white
     background transparent, and such a picture brings its own shadow."""
@@ -252,14 +289,20 @@ def _size(feed: dict) -> str:
     return " × ".join(str(s) for s in sides) + " mm"
 
 
+_GLUED = re.compile(r"(?<=[a-zçğıöşü][.!?…])(?=[A-ZÇĞİÖŞÜ][a-zçğıöşü])")
+
+
 def _texts(books: list, feed_books: dict) -> dict:
-    """{isbn: {"en": [...], "tr": [...]}}: the description paragraphs from the
-    feed (the Turkish one written properly, see tools/urun_onix.py)."""
+    """{isbn: {"en": [...], "tr": [...]}}: the description paragraphs. English
+    from the feed; Turkish from the feed (written properly, see tools/urun_onix.py,
+    and in paragraphs), else from the B2B XML. The group's texts often lost the
+    line break between two sentences ("yolu var.Lyra"); a space goes back there."""
     out = {}
     for book in books:
         feed = feed_books.get(book["isbn"], {})
+        turkish = feed.get("description_tr") or book.get("description_tr") or []
         texts = {"en": [_clean(p) for p in feed.get("description") or [] if _clean(p)],
-                 "tr": [_clean(p) for p in feed.get("description_tr") or [] if _clean(p)]}
+                 "tr": [_GLUED.sub(" ", _clean(p)) for p in turkish if _clean(p)]}
         texts = {k: v for k, v in texts.items() if v}
         if texts:
             out[book["isbn"]] = texts
@@ -322,7 +365,7 @@ def _card(book: dict, thumbs: dict) -> str:
 
 def _row(book: dict, index: int, thumbs: dict) -> list:
     """A book for the script, which makes its card the way _card does:
-    [ISBN, title, author, imprint (its place in the page), flags, cover].
+    [ISBN, title, author, imprint (its place among the imprint tabs), flags, cover].
     Flags: 1 inactive, 2 a 3D mock-up. Cover: 1 our thumbnail, 0 none, else its address."""
     cover = _cover(book, thumbs)
     flags = (1 if book.get("status") == "inactive" else 0) | (2 if cover and thumbs.get(book["isbn"]) else 0)
@@ -331,7 +374,7 @@ def _row(book: dict, index: int, thumbs: dict) -> list:
 
 
 def render(ctx) -> dict:
-    """{path: text}: the page and its descriptions file, or {} when there is no
+    """{path: text}: the page, its descriptions files and the Excel list, or {} when there is no
     book list (content/urunler/b2b.json)."""
     books = catalogue(Path(ctx.root))
     if not books:
@@ -347,24 +390,35 @@ def render(ctx) -> dict:
     groups = {}
     for book in books:
         groups.setdefault(_clean(book["brand"]), []).append(book)
-    order = sorted(groups, key=lambda name: (-len(groups[name]), _sort_key(name)))
+    # The group's order of its imprints (LOGO_ORDER), for the logos and the tabs;
+    # an imprint not in it comes after them, the biggest first.
+    rank = {slug: i for i, slug in enumerate(LOGO_ORDER)}
+    order = sorted(groups, key=lambda name: (rank.get(_slug(name), len(rank)), -len(groups[name]), _sort_key(name)))
 
+    # Newest first, by the printing date in the B2B list (the feed's date only
+    # when the list has none); books of the same month A–Z, undated ones last.
+    when = {b["isbn"]: str(b.get("published") or feed_books.get(b["isbn"], {}).get("published") or "")
+            for b in books}
+    newest = sorted(books, key=lambda b: _sort_key(_clean(b["title"])))
+    newest.sort(key=lambda b: when[b["isbn"]], reverse=True)  # a stable sort keeps A–Z within a month
+
+    def heading(slug, name, cards=""):
+        return (f'<section class="pub" data-slug="{slug}" data-name="{esc(name)}" aria-labelledby="p-{slug}"{"" if cards else " hidden"}>'
+                f'<h2 id="p-{slug}">{esc(name)}</h2>'
+                f'<ul class="grid">{cards}</ul></section>')
+
+    # "All" is one list of every imprint; an imprint's tab shows its own list.
+    # Only the first books are in the page as cards; the script makes the rest
+    # from the rows (#c-books) as the reader scrolls down to them.
     tabs = [f'<button class="tab" type="button" data-pub="all" aria-pressed="true">All<small>{len(books):,}</small></button>']
-    sections, rows, left = [], [], FIRST
-    for index, name in enumerate(order):
-        items = sorted(groups[name], key=lambda b: _sort_key(_clean(b["title"])))
+    sections = [heading("all", "All books", "".join(_card(b, thumbs) for b in newest[:FIRST]))]
+    for name in order:
         slug = _slug(name)
         tabs.append(f'<button class="tab" type="button" data-pub="{slug}" aria-pressed="false">{esc(name)}'
-                    f'<small>{len(items):,}</small></button>')
-        # Only the first books are in the page as cards; the script makes the
-        # rest from the rows below as the reader scrolls down to them.
-        first, left = items[:left], left - len(items[:left])
-        sections.append(
-            f'<section class="pub" data-slug="{slug}" data-name="{esc(name)}" aria-labelledby="p-{slug}"{"" if first else " hidden"}>'
-            f'<h2 id="p-{slug}">{esc(name)}<span>{len(items):,} {"title" if len(items) == 1 else "titles"}</span></h2>'
-            f'<ul class="grid">{"".join(_card(b, thumbs) for b in first)}</ul></section>'
-        )
-        rows += [_row(b, index, thumbs) for b in items]
+                    f'<small>{len(groups[name]):,}</small></button>')
+        sections.append(heading(slug, name))
+    place = {name: i for i, name in enumerate(order)}
+    rows = [_row(b, place[_clean(b["brand"])], thumbs) for b in newest]
 
     total, imprints = f"{len(books):,}", len(order)
     inactive = sum(1 for b in books if b.get("status") == "inactive")
@@ -400,9 +454,15 @@ def render(ctx) -> dict:
         '<input id="q" type="search" placeholder="Search title, author, ISBN" aria-label="Search by title, author or ISBN"'
         ' autocomplete="off" spellcheck="false" enterkeyhint="search"></form></div>'
     )
-    # The descriptions are most of the data, so the page fetches them after it has loaded.
-    texts = json.dumps(_texts(books, feed_books), ensure_ascii=False, separators=(",", ":")) + "\n"
-    texts_url = f"/{PATH}texts.json?v={hashlib.sha1(texts.encode('utf-8')).hexdigest()[:10]}"
+    # The descriptions are most of the data, so a card fetches them when it opens.
+    # In ten files by the ISBN's last digit, so a card fetches only its own tenth.
+    shards = {str(d): {} for d in range(10)}
+    for isbn, entry in _texts(books, feed_books).items():
+        shards[isbn[-1]][isbn] = entry
+    texts = {f"{PATH}texts/{d}.json": json.dumps(s, ensure_ascii=False, separators=(",", ":")) + "\n"
+             for d, s in shards.items()}
+    version = hashlib.sha1("".join(texts.values()).encode("utf-8")).hexdigest()[:10]
+    texts_url = f"/{PATH}texts/{{n}}.json?v={version}"
     css = (HERE / "urunler.css").read_text(encoding="utf-8")
     js = (HERE / "urunler.js").read_text(encoding="utf-8")
     page = (
@@ -419,10 +479,12 @@ def render(ctx) -> dict:
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&display=swap">\n'
         f"<style>{css}</style></head><body>\n"
         f'<header class="mast"><img src="/{LOGO}" alt="Epsilon Publishing Group" width="116" height="50"></header>\n'
-        '<div class="hero"><p class="eyebrow">Epsilon Publishing Group</p><h1>Catalogue</h1>'
+        '<div class="hero"><p class="eyebrow">Epsilon Publishing Group</p>'
+        f'<h1><a class="home" href="/{PATH}" title="Show every imprint">Catalogue</a></h1>'
         f'<a class="dl" href="/{LIST_FILE}" download><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">'
         '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
         'Download the full list</a></div>\n'
+        f'{_strip(Path(ctx.root), order)}'
         '<div class="tabs"><div class="bar"><span class="lab" aria-hidden="true">Imprints</span><div class="row">'
         '<button class="sc l" type="button" aria-label="Earlier imprints" hidden><svg viewBox="0 0 24 24" width="26" height="26"'
         ' aria-hidden="true"><path d="M14 7l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>'
@@ -433,6 +495,9 @@ def render(ctx) -> dict:
         f'<main id="katalog" data-texts="{texts_url}" data-thumbs="/{THUMBS}/"><p class="empty" id="empty" hidden></p>'
         f'{"".join(sections)}<div id="more"></div></main>\n'
         '<footer class="foot">Epsilon Publishing Group</footer>\n'
+        '<button class="up" id="up" type="button" aria-label="Back to the top"><svg viewBox="0 0 24 24" width="22" height="22"'
+        ' aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"'
+        ' stroke-linecap="round" stroke-linejoin="round"/></svg></button>\n'
         '<dialog id="card" aria-labelledby="c-title"><div class="sheet">'
         '<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">'
         '<path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>'
@@ -449,23 +514,23 @@ def render(ctx) -> dict:
         f'<script type="application/json" id="c-notes">{notes}</script>\n'
         f"<script>{js}</script></body></html>\n"
     )
-    return {PATH + "index.html": page, PATH + "texts.json": texts, LIST_FILE: _workbook(books, details, order, groups)}
+    return {PATH + "index.html": page, **texts, LIST_FILE: _workbook(newest, details)}
 
 
-def _workbook(books: list, details: dict, order: list, groups: dict) -> bytes:
-    """The whole list as an Excel file, in the page's order, with the card's details."""
+def _workbook(books: list, details: dict) -> bytes:
+    """The whole list as an Excel file, in the order given (the page's: newest
+    first), with the card's details."""
     header = ["ISBN", "Title", "English title", "Author", "Imprint", "Category", "Format", "Pages", "Size",
               "Published", "Language", "Original title", "Original language", "Translator", "Illustrator", "Status"]
     rows = []
-    for name in order:
-        for book in sorted(groups[name], key=lambda b: _sort_key(_clean(b["title"]))):
-            card = details.get(book["isbn"], {})
-            rows.append([
-                book["isbn"], _clean(book["title"]), card.get("t", ""), _authors(book.get("author")), name,
-                card.get("c", "").replace(" · ", ", "), card.get("f", ""), int(card["p"]) if card.get("p") else "",
-                card.get("s", ""), card.get("pd", ""), card.get("l", ""), card.get("ot", ""), card.get("ol", ""),
-                ", ".join(card.get("tr", [])), ", ".join(card.get("il", [])),
-                "Inactive" if book.get("status") == "inactive" else "Active",
-            ])
+    for book in books:
+        card = details.get(book["isbn"], {})
+        rows.append([
+            book["isbn"], _clean(book["title"]), card.get("t", ""), _authors(book.get("author")), _clean(book["brand"]),
+            card.get("c", "").replace(" · ", ", "), card.get("f", ""), int(card["p"]) if card.get("p") else "",
+            card.get("s", ""), card.get("pd", ""), card.get("l", ""), card.get("ot", ""), card.get("ol", ""),
+            ", ".join(card.get("tr", [])), ", ".join(card.get("il", [])),
+            "Inactive" if book.get("status") == "inactive" else "Active",
+        ])
     widths = [16, 46, 32, 26, 20, 28, 16, 7, 16, 14, 12, 36, 16, 26, 22, 10]
     return xlsx.workbook("Catalogue", header, rows, widths)

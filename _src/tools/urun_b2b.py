@@ -14,8 +14,8 @@ Display stands (category "Stand") are left out.
 
 Kept per ISBN: status, title, author, imprint, category, pages, binding, size,
 publication date, language, original title and language, translators,
-illustrators, editors and the cover's address, all as the XML writes them (in
-Turkish; sitegen/urunler.py puts them into English). The system cuts titles at
+illustrators, editors, the cover's address and the Turkish description, all as
+the XML writes them (in Turkish; sitegen/urunler.py puts them into English). The system cuts titles at
 50 letters, so for a title that long the book's page on the store is read too
 (its title is sometimes whole); --pages keeps those pages to reuse next time.
 
@@ -79,6 +79,16 @@ def _date(value: str) -> str:
         return f"{match.group(2)}-{MONTHS_TR.index(month) + 1:02d}"
     match = re.fullmatch(r"\d{4}", value)
     return value if match else ""
+
+
+def _paragraphs(value: str, title: str) -> list:
+    """The book's Turkish description (the XML's "detay") as paragraphs, or []
+    when it is empty or only repeats the title."""
+    text = html.unescape(re.sub(r"<[^>]+>", "\n", value or "")).replace("\xad", "")
+    paragraphs = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\s*\n\s*", text)]
+    paragraphs = [p for p in paragraphs if p and p != "'"]
+    joined = " ".join(paragraphs)
+    return [] if len(joined) < 40 or joined.casefold() == title.casefold() else paragraphs
 
 
 def read_xml(source: str) -> bytes:
@@ -150,6 +160,7 @@ def record(item) -> dict:
         "illustrators": _names(_value(item, "Resimleyen")),
         "editors": _names(_value(item, "editor")),
         "cover": covers[0] if covers else "",
+        "description_tr": _paragraphs(item.findtext("detay"), _value(item, "urunadi")),
         # Cut by the system (also when the cut fell on a space, which _value takes off).
         "cut": len(item.findtext("urunadi") or "") >= urunler.CUT_AT,
     }
