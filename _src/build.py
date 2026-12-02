@@ -12,13 +12,14 @@ import argparse
 import html
 import json
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from sitegen import (authors, blog, books, catalogues, content, events, meta, news, pages, publishers,  # noqa: E402
-                     samples, seo, services, shell)
+                     samples, seo, services, shell, urunler, xlsx)
 
 
 def generate(ctx) -> dict:
@@ -55,6 +56,7 @@ def generate(ctx) -> dict:
             continue
         path, text = pages.render(ctx, record)
         out[path + "index.html"] = text
+    out.update(urunler.render(ctx))
     out["assets/meta.json"] = meta.render(ctx)
     page_paths = [rel[: -len("index.html")] for rel in out if rel.endswith("index.html")]
     out["sitemap.xml"] = seo.sitemap(ctx, page_paths)
@@ -137,6 +139,25 @@ def orphans(files: dict) -> list:
     return stale
 
 
+def same(target: Path, data) -> bool:
+    """Whether the file on disk already has this content. Pages are text; a
+    workbook (.xlsx, a zip) is compared by what is inside it, because zlib
+    builds pack the same content into different bytes."""
+    if not target.exists():
+        return False
+    if isinstance(data, str):
+        return target.read_text(encoding="utf-8") == data
+    current = target.read_bytes()
+    if current == data:
+        return True
+    if target.suffix == ".xlsx":
+        try:
+            return xlsx.parts(current) == xlsx.parts(data)
+        except zipfile.BadZipFile:
+            return False
+    return False
+
+
 def first_difference(a: str, b: str, context: int = 160) -> str:
     i = next((n for n, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
     return (
@@ -159,11 +180,11 @@ def main(argv=None) -> int:
         differing = []
         for rel, text in files.items():
             target = ROOT / rel
-            current = target.read_text(encoding="utf-8") if target.exists() else None
-            if current != text:
+            if not same(target, text):
                 differing.append(rel)
-                if args.show == rel:
-                    print(first_difference(text, current or ""))
+                if args.show == rel and isinstance(text, str):
+                    current = target.read_text(encoding="utf-8") if target.exists() else ""
+                    print(first_difference(text, current))
         stale = orphans(files)
         print(f"{len(files) - len(differing)} of {len(files)} generated files match the files on disk")
         for rel in differing[:40]:
@@ -182,9 +203,12 @@ def main(argv=None) -> int:
     written = 0
     for rel, text in files.items():
         target = ROOT / rel
-        if not target.exists() or target.read_text(encoding="utf-8") != text:
+        if not same(target, text):
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(text, encoding="utf-8")
+            if isinstance(text, bytes):
+                target.write_bytes(text)
+            else:
+                target.write_text(text, encoding="utf-8")
             written += 1
     removed = orphans(files)
     for rel in removed:

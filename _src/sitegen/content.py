@@ -80,6 +80,8 @@ def load(root: Path, write: bool = False) -> Context:
     # The footer links to the legal pages only while they exist (drafts wait in _src/drafts/legal/).
     settings["_has_privacy"] = (content / "pages/privacy-policy/index.json").exists()
     settings["_has_terms"] = (content / "pages/terms/index.json").exists()
+    # The footer links to /international-catalogue/ while its book list is there (see sitegen/urunler.py).
+    settings["_has_catalogue"] = (content / "urunler/b2b.json").exists()
     shared = {"site": settings}
     for name in ("stats", "contact"):
         path = content / "settings" / f"{name}.json"

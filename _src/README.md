@@ -12,7 +12,8 @@ _src/
     books/<slug>.json   one file per book  -> /books/<slug>/
     authors/<slug>.json one file per author -> /authors/<slug>/
     pages/<path>/       every other page: index.json + index.html (<main> fragment)
-  tools/                one-off migrations that created content/ from the export
+  tools/                one-off migrations that created content/ from the export;
+                        urun_b2b.py / urun_onix.py / urun_kapaklari.py feed the /international-catalogue/ page
 ```
 
 ## Building
@@ -39,6 +40,7 @@ python3 _src/build.py           # writes changed pages, removes pages of deleted
 | English sample readers on book pages | a book's `english_samples` → preview PDFs in `samples/` (not published); page images per `assets/images/samples/readers.json` (`sitegen/samples.py`, previews made with `tools/make_sample_preview.py`) |
 | every other page | `content/pages/<path>/index.{json,html}`; editable texts in `texts.json` next to it |
 | redirect pages for moved addresses | `content/redirects.json`, `{old path: new path}`; not in the sitemap |
+| `international-catalogue/index.html` + `texts.json` + `epsilon-publishing-group-catalogue.xlsx` (English catalogue of every book of the group's imprints, a cap on each cover saying Active or Inactive, imprint tabs, Category and Status pickers, a "Download the full list" Excel made by the build with `sitegen/xlsx.py`: covers, a pop-up card with the classic details and, for the books in the ONIX feed, the description in English and Turkish, and a small search box, no links; only the first 200 books are cards in the page, the script makes the rest from the rows in `#c-books`, 200 at a time on a phone and 400 on a wider screen, as the reader scrolls; every page's footer links to it while `content/urunler/b2b.json` is there) | `content/urunler/b2b.json`: the books of the group's list, their status and their details (author, imprint, category, binding, pages, size, date, language, original title, translators, illustrators, editors, cover), written by `tools/urun_b2b.py <B2B XML> --list <exported list.xlsx>` from the group's B2B product XML (its address is not kept here: the XML also has prices and stock) and the list's Durum/Status column (Aktif/Pasif); display stands left out; the Turkish values are put into English in `sitegen/urunler.py` (`CATEGORIES`, `BINDINGS`, `LANGUAGE_NAMES`, a warning for a new one). For the books in the group's ONIX feed, copied into `content/urunler/onix.json` by `tools/urun_onix.py <feed.xml>`, the feed's format, size, weight and date and both descriptions (the feed writes Turkish without Turkish letters, so the tool takes the same Turkish text from the book's page on epsilonyayingrubu.com). Titles cut at 50 letters by the group's system are finished from the store's or the feed's title (`_full_title`), titles typed in capitals are written normally, and a title in `content/urunler/titles.json` (`{"isbn": "title"}`) replaces the list's; the English title from `content/books/` when the same ISBN is on this site; `texts.json` holds the descriptions and is fetched after the page loads; small covers in `assets/images/urunler/` made by `tools/urun_kapaklari.py [--from <folder of isbn.jpg>]`, the original cover until then |
 | subcategory chips on book pages, the nested Category filter on /books/ | a book's `genres` (`sitegen/genres.py`) |
 | the Backlist filter on /books/ (`?backlist=all\|<category>`), the Backlist chip | a book's `backlist` (`sitegen/genres.py`) |
 | `assets/meta.json` | all books (used by the /books search and filters) |
