@@ -2,7 +2,10 @@
   const $ = (id) => document.getElementById(id);
   const dlg = $("card"), img = $("c-img"), none = $("c-none"), text = $("c-text"), descBox = $("c-desc"), more = $("c-more");
   const prev = $("c-prev"), next = $("c-next");
-  const sections = [...document.querySelectorAll(".pub")];
+  // "All" is one list of every imprint, newest first; each imprint has a list of its own.
+  const allSec = document.querySelector('.pub[data-slug="all"]');
+  const sections = [...document.querySelectorAll('.pub:not([data-slug="all"])')];
+  const pubs = [allSec, ...sections];
   const tabs = [...document.querySelectorAll(".tab")];
   let notes = {};
   try { notes = JSON.parse($("c-notes").textContent); } catch (e) { notes = {}; }
@@ -62,19 +65,17 @@
     return li;
   }
 
-  const totals = new Map(sections.map((s) => [s, s.querySelector("h2 span").textContent]));
+  const totals = new Map(pubs.map((s) => [s, s.querySelector("h2 span").textContent]));
   const label = (o) => o.dataset.label;
   let active = "all", matches = [], made = 0;
 
-  // The next step of matching books, under their imprints.
+  // The next step of matching books, in the list of the tab that is open.
   function grow() {
-    const end = Math.min(matches.length, made + STEP), lists = new Map();
-    for (let i = made; i < end; i++) {
-      const b = matches[i];
-      if (!lists.has(b.pub)) lists.set(b.pub, document.createDocumentFragment());
-      lists.get(b.pub).appendChild(b.li || (b.li = card(b)));
-    }
-    lists.forEach((list, s) => { s.querySelector(".grid").appendChild(list); s.hidden = false; });
+    const end = Math.min(matches.length, made + STEP), list = document.createDocumentFragment();
+    for (let i = made; i < end; i++) list.appendChild(matches[i].li || (matches[i].li = card(matches[i])));
+    const s = pubs.find((p) => p.dataset.slug === active);
+    s.querySelector(".grid").appendChild(list);
+    s.hidden = !matches.length;
     made = end;
     moreMark.hidden = made >= matches.length;
   }
@@ -105,9 +106,10 @@
     });
     const narrowed = words.length || cat || st;
     let all = 0;
-    sections.forEach((s) => {
+    hits.forEach((n) => { all += n; });
+    hits.set(allSec, all);
+    pubs.forEach((s) => {
       const n = hits.get(s);
-      all += n;
       s.hidden = true;
       s.querySelector(".grid").replaceChildren();
       s.querySelector("h2 span").textContent = narrowed ? `${n.toLocaleString("en")} of ${totals.get(s)}` : totals.get(s);
@@ -117,8 +119,7 @@
     requestAnimationFrame(fill);
     const shown = matches.length;
     tabs.forEach((t) => {
-      const section = sections.find((s) => s.dataset.slug === t.dataset.pub);
-      t.querySelector("small").textContent = (section ? hits.get(section) : all).toLocaleString("en");
+      t.querySelector("small").textContent = hits.get(pubs.find((s) => s.dataset.slug === t.dataset.pub)).toLocaleString("en");
     });
     [...catPick.options].forEach((o) => {
       const n = o.value ? catCount.get(o.value) || 0 : anyCat;
@@ -147,16 +148,38 @@
   }
 
   function show(slug, scroll) {
-    if (!sections.some((s) => s.dataset.slug === slug)) slug = "all";
+    if (!pubs.some((s) => s.dataset.slug === slug)) slug = "all";
     active = slug;
     tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.pub === slug)));
     apply();
     remember();
     if (scroll) toTop();
     const tab = tabs.find((t) => t.dataset.pub === slug);
-    if (tab) tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (tab) tab.scrollIntoView({ block: "nearest", inline: "center" }); // clear of the arrows at the ends
   }
   tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.pub, true)));
+  const motion = () => (matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth");
+  // "Catalogue" brings the page back as it opens: every imprint, nothing picked or searched.
+  document.querySelector(".home").addEventListener("click", (e) => {
+    e.preventDefault();
+    search.value = ""; catPick.value = ""; stPick.value = "";
+    show("all", false);
+    scrollTo({ top: 0, behavior: motion() });
+  });
+  // An arrow back to the top, once the reader is a screen and a half down.
+  const up = $("up");
+  const upNow = () => up.classList.toggle("on", scrollY > innerHeight * 1.5);
+  addEventListener("scroll", upNow, { passive: true });
+  upNow();
+  up.addEventListener("click", () => { scrollTo({ top: 0, behavior: motion() }); up.blur(); });
+  // A logo in the moving strip opens its imprint and goes down to its books.
+  document.querySelectorAll(".mark").forEach((m) => m.addEventListener("click", () => {
+    show(m.dataset.pub, false);
+    requestAnimationFrame(() => { // after the tab row has moved to the imprint's tab
+      const top = $("katalog").getBoundingClientRect().top + scrollY - document.querySelector(".tabs").offsetHeight;
+      scrollTo({ top, behavior: motion() });
+    });
+  }));
   [catPick, stPick].forEach((p) => {
     p.addEventListener("change", () => { apply(); remember(); toTop(); });
     // The × next to a picker takes its choice away.
@@ -188,31 +211,46 @@
   // page's order; the next card is made if the reader has not scrolled to it yet.
   const place = (btn) => matches.indexOf(byIsbn.get(btn.dataset.isbn));
 
-  // Descriptions, in English and Turkish, come in a file of their own, fetched
-  // once the page has settled so a card usually opens with its text ready.
+  // Descriptions, in English and Turkish, are in ten files by the ISBN's last
+  // digit. A card fetches its own one, from the moment the pointer is on the
+  // book, so a phone never downloads them all.
   const langs = $("c-langs");
-  let texts = null, loading = null, lang = "en";
+  const shards = new Map(), loaded = new Map();
+  let lang = "en";
   try { if (localStorage.getItem("catalogue-lang") === "tr") lang = "tr"; } catch (err) { /* private mode */ }
-  function loadTexts() {
-    loading = loading || fetch($("katalog").dataset.texts)
-      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then((t) => (texts = t))
-      .catch(() => { loading = null; return null; });
-    return loading;
+  function textsFor(isbn) {
+    const d = isbn.slice(-1);
+    if (!shards.has(d)) {
+      shards.set(d, fetch($("katalog").dataset.texts.replace("{n}", d))
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then((t) => { loaded.set(d, t); return t; })
+        .catch(() => { shards.delete(d); return null; }));
+    }
+    return shards.get(d);
   }
-  addEventListener("load", () => setTimeout(loadTexts, 600));
+  $("katalog").addEventListener("pointerover", (e) => {
+    const btn = e.target.closest(".bk");
+    if (btn) textsFor(btn.dataset.isbn);
+  }, { passive: true });
 
+  // English first, or Turkish if the reader chose it. A book without an
+  // English description says one is coming.
   function showText() {
-    const entry = (texts && current && texts[current.dataset.isbn]) || {};
-    const use = entry[lang] ? lang : entry.en ? "en" : "tr";
+    const shard = current && loaded.get(current.dataset.isbn.slice(-1));
+    if (!shard) { descBox.hidden = true; return; }
+    const entry = shard[current.dataset.isbn] || {};
+    const use = lang === "tr" && entry.tr ? "tr" : "en";
     const list = entry[use];
-    langs.hidden = !(entry.en && entry.tr);
+    langs.hidden = !entry.tr;
     langs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === use)));
     more.hidden = true;
     text.classList.remove("open", "clamped");
-    if (!list || !list.length) { descBox.hidden = true; return; }
     descBox.hidden = false;
     text.lang = use;
+    if (!list) {
+      text.replaceChildren(Object.assign(document.createElement("p"), { className: "soon", textContent: "English description coming soon." }));
+      return;
+    }
     text.replaceChildren(...list.map((p) => Object.assign(document.createElement("p"), { textContent: p })));
     requestAnimationFrame(() => {
       const long = text.scrollHeight > text.clientHeight + 4;
@@ -256,7 +294,7 @@
     $("c-facts").replaceChildren(
       ...fact("English title", note.t),
       ...fact("Original title", note.ot),
-      ...fact("Imprint", btn.closest(".pub").dataset.name),
+      ...fact("Imprint", (byIsbn.get(btn.dataset.isbn) || {}).pub?.dataset.name),
       ...fact("Category", note.c),
       ...fact("Format", note.f),
       ...fact("Pages", note.p),
@@ -271,14 +309,15 @@
       ...fact("ISBN", btn.dataset.isbn),
       ...fact("Status", (btn.querySelector(".tag") || {}).textContent),
     );
-    if (texts) showText();
+    if (loaded.has(btn.dataset.isbn.slice(-1))) showText();
     else {
       descBox.hidden = true;
-      loadTexts().then(() => { if (current === btn && dlg.open) showText(); });
+      textsFor(btn.dataset.isbn).then(() => { if (current === btn && dlg.open) showText(); });
     }
     const i = place(btn);
     prev.disabled = i <= 0;
     next.disabled = i < 0 || i >= matches.length - 1;
+    [matches[i - 1], matches[i + 1]].forEach((b) => b && textsFor(b.isbn)); // ready for Previous and Next
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
   }
