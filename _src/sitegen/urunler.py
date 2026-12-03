@@ -313,8 +313,8 @@ def _details(ctx, books: list, feed_books: dict) -> dict:
     """{isbn: the card's details}. Keys are short because every book has them:
     t English title, c category, f format, p pages, s size, w weight,
     pd publication date, l language, ot original title, ol original language,
-    tr translators, il illustrators, ed editors. The feed's format, size,
-    weight and date come first; names come from the B2B XML, which spells them
+    tr translators, il illustrators, ed editors. The feed's format, size and
+    weight come first, the B2B date; names come from the B2B XML, which spells them
     with their Turkish letters. The descriptions are in a file of their own (_texts)."""
     site = {}
     for site_book in ctx.books.values():
@@ -335,7 +335,8 @@ def _details(ctx, books: list, feed_books: dict) -> dict:
         sides = book.get("size") or []
         card["s"] = _size(feed) or (" × ".join(str(s) for s in sides) + " mm" if len(sides) == 2 else "")
         card["w"] = f'{feed["weight"]} g' if feed.get("weight") else ""
-        year, _, month = str(feed.get("published") or book.get("published") or "").partition("-")
+        # The B2B date, which the page is sorted by; the feed's only when B2B has none.
+        year, _, month = str(book.get("published") or feed.get("published") or "").partition("-")
         card["pd"] = f"{MONTHS[int(month) - 1]} {year}" if month.isdigit() and 1 <= int(month) <= 12 else year
         language = _english(LANGUAGE_NAMES, book.get("language"), "language")
         card["l"] = LANGUAGES.get(feed.get("language"), "") or language
