@@ -20,7 +20,9 @@ Display stands (category "Stand") are left out.
 Kept per ISBN: status, title, author, imprint, category, pages, binding, size,
 publication date, language, original title and language, translators,
 illustrators, editors, the cover's address and the Turkish description, all as
-the XML writes them (in Turkish; sitegen/urunler.py puts them into English). The system cuts titles at
+the XML writes them (in Turkish; sitegen/urunler.py puts them into English), and
+for a book that came later the day it first did ("added"; the page shows these
+books first, the last added on top). The system cuts titles at
 50 letters, so for a title that long the book's page on the store is read too
 (its title is sometimes whole), once: a book whose title has not changed keeps
 what was found then. --pages keeps those pages to reuse next time.
@@ -37,6 +39,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -221,6 +224,14 @@ def main(argv=None) -> int:
             for isbn, name in zip(cut, pool.map(lambda i: store_title(i, args.pages), cut)):
                 if name and name != books[isbn]["title"]:
                     books[isbn]["titles"] = [name]
+
+    # The day a book first came into the catalogue; the page puts these books first.
+    today = datetime.now(timezone(timedelta(hours=3))).date().isoformat()  # Istanbul
+    for isbn, rec in books.items():
+        if before.get(isbn, {}).get("added"):
+            rec["added"] = before[isbn]["added"]
+        elif before and isbn not in before:
+            rec["added"] = today
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"books": books}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
