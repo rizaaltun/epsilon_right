@@ -2,6 +2,7 @@
 details from the group's B2B product XML into _src/content/urunler/b2b.json.
 
     python _src/tools/urun_b2b.py XML --list LIST.xlsx [--pages DIR]
+    python _src/tools/urun_b2b.py XML                     the daily update
 
 XML is the B2B product XML of epsilonyayingrubu.com, its address or a saved copy.
 It also carries prices and stock, so neither the file nor its address is kept in
@@ -10,6 +11,10 @@ the repository, and only the details below are copied.
 LIST.xlsx is the catalogue list exported from the group's system, with a
 "Durum" / "Status" column: the books of the list go on the page, each marked
 active or inactive (Aktif / Active, Pasif / Inactive) as the list says.
+Without a list (the daily update, .github/workflows/update-catalogue.yml), the
+books of the XML go on the page: each keeps the status it has now, and a book
+new to the XML is active. If the XML has far fewer books than the page, nothing
+is written, as the XML is then likely cut short.
 Display stands (category "Stand") are left out.
 
 Kept per ISBN: status, title, author, imprint, category, pages, binding, size,
@@ -17,7 +22,8 @@ publication date, language, original title and language, translators,
 illustrators, editors, the cover's address and the Turkish description, all as
 the XML writes them (in Turkish; sitegen/urunler.py puts them into English). The system cuts titles at
 50 letters, so for a title that long the book's page on the store is read too
-(its title is sometimes whole); --pages keeps those pages to reuse next time.
+(its title is sometimes whole), once: a book whose title has not changed keeps
+what was found then. --pages keeps those pages to reuse next time.
 
 Run it again when the list changes; the file is replaced. Then make the small
 covers (tools/urun_kapaklari.py) and rebuild.
@@ -177,13 +183,18 @@ def store_title(isbn: str, cache) -> str:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("xml", help="the B2B product XML: its address or a saved copy")
-    parser.add_argument("--list", type=Path, required=True, help="the exported catalogue list (.xlsx)")
+    parser.add_argument("--list", type=Path, help="the exported catalogue list (.xlsx); without it the books "
+                                                  "keep their status, and a new one is active")
     parser.add_argument("--pages", type=Path, help="folder to keep the store pages in, to reuse them next time")
     args = parser.parse_args(argv)
 
-    listed = statuses(args.list)
+    before = json.loads(OUT.read_text(encoding="utf-8"))["books"] if OUT.exists() else {}
     root = ET.fromstring(read_xml(args.xml))
     items = {re.sub(r"\D", "", it.findtext("barkod") or ""): it for it in root.iter("stok") if it.find("barkod") is not None}
+    if args.list:
+        listed = statuses(args.list)
+    else:
+        listed = {isbn: before.get(isbn, {}).get("status", "active") for isbn in items if re.fullmatch(r"\d{13}", isbn)}
     books, stands = {}, 0
     for isbn in sorted(set(listed) & set(items)):
         rec = record(items[isbn])
@@ -193,8 +204,15 @@ def main(argv=None) -> int:
         if rec.get("title") and rec.get("imprint"):
             books[isbn] = dict(rec, status=listed[isbn])
     missing = sorted(set(listed) - set(items))
+    if not args.list and len(books) < 0.95 * len(before):
+        raise SystemExit(f"The XML has {len(books)} books and the page {len(before)}: "
+                         f"{OUT.relative_to(ROOT)} is left as it is (is the XML whole?)")
 
     cut = [isbn for isbn, rec in books.items() if len(rec["title"]) >= urunler.CUT_AT - 6]
+    for isbn in [i for i in cut if before.get(i, {}).get("title") == books[i]["title"]]:  # looked up before
+        cut.remove(isbn)
+        if before[isbn].get("titles"):
+            books[isbn]["titles"] = before[isbn]["titles"]
     if cut:
         if args.pages:
             args.pages.mkdir(parents=True, exist_ok=True)
@@ -209,7 +227,11 @@ def main(argv=None) -> int:
     inactive = sum(1 for rec in books.values() if rec["status"] == "inactive")
     print(f"{len(books)} books written to {OUT.relative_to(ROOT)} ({len(books) - inactive} active, "
           f"{inactive} inactive; {stands} display stands left out)")
-    if missing:
+    for isbn in sorted(set(books) - set(before)):
+        print(f"  new: {isbn} {books[isbn]['title']}")
+    for isbn in sorted(set(before) - set(books)):
+        print(f"  gone: {isbn} {before[isbn]['title']}")
+    if missing and args.list:
         print(f"{len(missing)} books of the list are not in the XML: {', '.join(missing)}")
     return 0
 

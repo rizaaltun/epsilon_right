@@ -1,0 +1,70 @@
+name: Update the international catalogue
+# Every morning at 05:00 Istanbul: reads the group's B2B product XML, updates the
+# books of /international-catalogue/ (_src/content/urunler/b2b.json), makes the
+# covers of new books, rebuilds the pages, commits them and asks GitHub Pages to
+# publish. It can also be run by hand from the Actions tab.
+#
+# The XML also carries prices and stock, so its address is the B2B_XML_URL
+# secret (Settings → Secrets and variables → Actions), and the XML itself is
+# never saved: only the books' details, covers and descriptions reach the site.
+# Active/Inactive stay as the last exported list set them; a new book is Active.
+# A cut-short XML (far fewer books than the page) changes nothing.
+# The Pages source (main / root), CNAME and satis/ are not touched.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * *'   # 05:00 Istanbul
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: optimize-site-main   # one at a time with build-site.yml, which pushes to main too
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0 PyMuPDF==1.26.6
+      - name: Read the B2B XML
+        env:
+          B2B_XML_URL: ${{ secrets.B2B_XML_URL }}
+        run: |
+          if [ -z "$B2B_XML_URL" ]; then
+            echo "::error::The B2B_XML_URL secret is not set (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          python _src/tools/urun_b2b.py "$B2B_XML_URL"
+      - name: Make the covers of new books
+        # A few books have no cover on the store; the page shows them without one.
+        run: python _src/tools/urun_kapaklari.py || echo "::warning::Some covers could not be made (see above)."
+      - name: Build pages
+        run: python _src/build.py
+      - name: Check the build is stable
+        run: python _src/build.py --check
+      - name: Save
+        id: save
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- _src/content/urunler/b2b.json
+          git add -A -- . ':(exclude)_src'
+          if ! git diff --cached --quiet; then
+            git commit -m "Catalogue: B2B XML of $(TZ=Europe/Istanbul date +%Y-%m-%d)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "No change in the XML's books."
+          fi
+      - name: Request Pages build
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
