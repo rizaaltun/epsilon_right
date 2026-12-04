@@ -9,7 +9,9 @@ name: Update the international catalogue
 # never saved: only the books' details, covers and descriptions reach the site.
 # Active/Inactive stay as the last exported list set them; a new book is Active.
 # A cut-short XML (far fewer books than the page) changes nothing.
-# The Pages source (main / root), CNAME and satis/ are not touched.
+# It saves only the catalogue's files (its book list, small covers and
+# international-catalogue/): the books never reach the site's own book pages,
+# /satis/ or any other page. The Pages source (main / root) and CNAME are not touched.
 on:
   workflow_dispatch:
   schedule:
@@ -50,11 +52,11 @@ jobs:
         run: python _src/build.py --check
       - name: Save
         id: save
+        # Only the catalogue's own files: the rest of the site is left to build-site.yml.
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A -- _src/content/urunler/b2b.json
-          git add -A -- . ':(exclude)_src'
+          git add -A -- _src/content/urunler/b2b.json assets/images/urunler international-catalogue
           if ! git diff --cached --quiet; then
             git commit -m "Catalogue: B2B XML of $(TZ=Europe/Istanbul date +%Y-%m-%d)"
             git pull --rebase origin main
