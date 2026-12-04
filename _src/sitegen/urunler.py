@@ -396,12 +396,15 @@ def render(ctx) -> dict:
     rank = {slug: i for i, slug in enumerate(LOGO_ORDER)}
     order = sorted(groups, key=lambda name: (rank.get(_slug(name), len(rank)), -len(groups[name]), _sort_key(name)))
 
-    # Newest first, by the printing date in the B2B list (the feed's date only
-    # when the list has none); books of the same month A–Z, undated ones last.
+    # Books new to the catalogue first, the last added on top ("added": the day
+    # tools/urun_b2b.py first found them in the XML), whatever their printing
+    # date. Then newest first, by the printing date in the B2B list (the feed's
+    # date only when the list has none); books of the same month A–Z, undated ones last.
     when = {b["isbn"]: str(b.get("published") or feed_books.get(b["isbn"], {}).get("published") or "")
             for b in books}
     newest = sorted(books, key=lambda b: _sort_key(_clean(b["title"])))
     newest.sort(key=lambda b: when[b["isbn"]], reverse=True)  # a stable sort keeps A–Z within a month
+    newest.sort(key=lambda b: str(b.get("added") or ""), reverse=True)
 
     def heading(slug, name, cards=""):
         return (f'<section class="pub" data-slug="{slug}" data-name="{esc(name)}" aria-labelledby="p-{slug}"{"" if cards else " hidden"}>'
