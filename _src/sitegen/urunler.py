@@ -507,7 +507,7 @@ def render(ctx) -> dict:
         '<dl id="c-facts"></dl><div class="c-desc" id="c-desc" hidden><div class="c-dh"><h3>About the book</h3>'
         '<div class="langs" id="c-langs" role="group" aria-label="Language of the description">'
         '<button type="button" data-lang="en" aria-pressed="true">English</button>'
-        '<button type="button" data-lang="tr" aria-pressed="false" lang="tr">Türkçe</button></div></div><div id="c-text"></div>'
+        '<button type="button" data-lang="tr" aria-pressed="false">Turkish</button></div></div><div id="c-text"></div>'
         '<button class="more" id="c-more" type="button" hidden>Read more</button></div></div>'
         '<div class="c-nav"><button id="c-prev" type="button">← Previous book</button>'
         '<button id="c-next" type="button">Next book →</button></div></div></dialog>\n'
