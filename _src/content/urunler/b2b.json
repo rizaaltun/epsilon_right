@@ -49601,6 +49601,57 @@
    "cut": true,
    "status": "inactive"
   },
+  "9786254149030": {
+   "title": "Vital Bulgular (CİLTLİ)",
+   "author": "Beyza Aksoy",
+   "imprint": "Epsilon Yayınevi",
+   "category": "Gençlik",
+   "pages": 472,
+   "binding": "Şömizli Sert Kapak",
+   "size": [
+    135,
+    210
+   ],
+   "published": "2026-12",
+   "language": "Türkçe",
+   "original_language": "Türkçe",
+   "cover": "https://www.epsilonyayingrubu.com/Icerik/Gorsel/Urun/9786254149030.jpg",
+   "description_tr": [
+    "Hayatını belirsizliğe geçit vermeyen kusursuz bir düzenin sınırlarında sürdüren Reva, birbirinden kopuk sanılan ölümlerin izini sürdüğünde, üniversitenin köklü saygınlığının gölgesinde çok daha eski ve uğursuz bir karanlığın hüküm sürdüğünü keşfedecekti.",
+    "Ve bütün yollar, uzak durması konusunda defalarca uyarıldığı kişiye çıkıyordu.",
+    "Hazar.",
+    "Hakkında anlatılan hikâyeler birbirini tutmuyordu. Geçmişi sorularla doluydu. Bazen bir suçluya, bazen bir kurbana benziyordu."
+   ],
+   "status": "active",
+   "added": "2026-12-05"
+  },
+  "9786254149047": {
+   "title": "Vital Bulgular",
+   "author": "Beyza Aksoy",
+   "imprint": "Epsilon Yayınevi",
+   "category": "Gençlik",
+   "pages": 472,
+   "binding": "Amerikan",
+   "size": [
+    135,
+    210
+   ],
+   "published": "2026-12",
+   "language": "Türkçe",
+   "original_language": "Türkçe",
+   "editors": [
+    "Özlem Küçükşahin Kalabalıkoğlu"
+   ],
+   "cover": "https://www.epsilonyayingrubu.com/Icerik/Gorsel/Urun/9786254149047.jpg",
+   "description_tr": [
+    "Hayatını belirsizliğe geçit vermeyen kusursuz bir düzenin sınırlarında sürdüren Reva, birbirinden kopuk sanılan ölümlerin izini sürdüğünde, üniversitenin köklü saygınlığının gölgesinde çok daha eski ve uğursuz bir karanlığın hüküm sürdüğünü keşfedecekti.",
+    "Ve bütün yollar, uzak durması konusunda defalarca uyarıldığı kişiye çıkıyordu.",
+    "Hazar.",
+    "Hakkında anlatılan hikâyeler birbirini tutmuyordu. Geçmişi sorularla doluydu. Bazen bir suçluya, bazen bir kurbana benziyordu."
+   ],
+   "status": "active",
+   "added": "2026-12-05"
+  },
   "9786255449009": {
    "title": "Aramızdaki Duvarlar",
    "author": "Mariana Zapata",
@@ -78362,6 +78413,32 @@
    ],
    "status": "active"
   },
+  "9786258690408": {
+   "title": "Barışın Minik Sarsıntısı",
+   "author": "Yasemin Erkek",
+   "imprint": "Masalperest",
+   "category": "Okul Öncesi",
+   "pages": 32,
+   "binding": "Amerikan",
+   "size": [
+    230,
+    230
+   ],
+   "published": "2026-10",
+   "language": "Türkçe",
+   "original_language": "Türkçe",
+   "illustrators": [
+    "Rüya Erkan Öcek"
+   ],
+   "cover": "https://www.epsilonyayingrubu.com/Icerik/Gorsel/Urun/9786258690408.jpg",
+   "description_tr": [
+    "Barış bazen çok kızıyor! Bir oyunu kaybettiğinde ya da beklemesi gerektiğinde içinde minik sarsıntılar başlıyor. Sarsıntılar büyüyor, büyüyor… Derken Barış kendini öfkeyle bağırırken buluyor!",
+    "Peki Barış, içindeki sarsıntıların büyümemesi için ne yapabilir?",
+    "Onu sakinleştirecek küçük bir keşif, belki de kocaman bir değişimin başlangıcıdır"
+   ],
+   "status": "active",
+   "added": "2026-12-05"
+  },
   "9786258690415": {
    "title": "Teller de Kim Var?",
    "author": "Seda Aksoy Evren",
@@ -78394,7 +78471,7 @@
    "title": "Babam da Çocukmuş",
    "author": "Seda Aksoy Evren",
    "imprint": "Masalperest",
-   "category": "Kategori Yok",
+   "category": "Okul Öncesi",
    "pages": 24,
    "binding": "Amerikan",
    "size": [
