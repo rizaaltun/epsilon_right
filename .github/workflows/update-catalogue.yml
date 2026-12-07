@@ -1,5 +1,5 @@
 name: Update the international catalogue
-# Every morning at 05:00 Istanbul: reads the group's B2B product XML, updates the
+# Every morning from 05:17 Istanbul: reads the group's B2B product XML, updates the
 # books of /international-catalogue/ (_src/content/urunler/b2b.json), makes the
 # covers of new books, rebuilds the pages, commits them and asks GitHub Pages to
 # publish. It can also be run by hand from the Actions tab.
@@ -15,7 +15,7 @@ name: Update the international catalogue
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 2 * * *'   # 05:00 Istanbul
+    - cron: '17 2 * * *'   # 05:17 Istanbul (GitHub often starts it later; the top of the hour is its busiest)
 permissions:
   contents: write
   pages: write
@@ -59,6 +59,10 @@ jobs:
           git add -A -- _src/content/urunler/b2b.json assets/images/urunler international-catalogue
           if ! git diff --cached --quiet; then
             git commit -m "Catalogue: B2B XML of $(TZ=Europe/Istanbul date +%Y-%m-%d)"
+            # Drop what the build changed elsewhere (a fair moving to "Past"):
+            # build-site.yml saves that, and left here it would stop the pull.
+            git reset -q --hard HEAD
+            git clean -fdq
             git pull --rebase origin main
             git push origin HEAD:main
             echo 'changed=true' >> "$GITHUB_OUTPUT"
