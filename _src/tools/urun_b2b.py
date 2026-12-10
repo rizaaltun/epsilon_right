@@ -12,9 +12,11 @@ LIST.xlsx is the catalogue list exported from the group's system, with a
 "Durum" / "Status" column: the books of the list go on the page, each marked
 active or inactive (Aktif / Active, Pasif / Inactive) as the list says.
 Without a list (the daily update, .github/workflows/update-catalogue.yml), the
-books of the XML go on the page: each keeps the status it has now, and a book
-new to the XML is active. If the XML has far fewer books than the page, nothing
-is written, as the XML is then likely cut short.
+books of the XML go on the page, each active or inactive by the XML's stock:
+active from ACTIVE_FROM copies ("300+", "1000+" or an exact count), inactive
+below; a book whose stock the XML doesn't give keeps its status (a new one is
+active). The stock itself is not kept. If the XML has far fewer books than the
+page, nothing is written, as the XML is then likely cut short.
 Display stands (category "Stand") are left out.
 
 Kept per ISBN: status, title, author, imprint, category, pages, binding, size,
@@ -50,6 +52,7 @@ from sitegen import urunler  # noqa: E402
 from urun_onix import fetch_store  # noqa: E402
 
 OUT = ROOT / urunler.B2B
+ACTIVE_FROM = 10  # without a list: a book with this many copies in stock or more is active, fewer inactive
 MONTHS_TR = ["ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim",
              "kasım", "aralık"]
 
@@ -150,6 +153,15 @@ def statuses(path: Path) -> dict:
     return out
 
 
+def stock_status(item) -> str:
+    """"active" or "inactive" from the book's stock in the XML ("300+", "1000+"
+    or an exact count, which can be below 0), or "" when the XML gives none."""
+    value = (item.findtext("stok") or "").strip().rstrip("+")
+    if not re.fullmatch(r"-?\d+", value):
+        return ""
+    return "active" if int(value) >= ACTIVE_FROM else "inactive"
+
+
 def record(item) -> dict:
     covers = [u.text.strip() for u in item.findall("resim/resimurl") if (u.text or "").strip()]
     pages = _value(item, "sayfasayisi")
@@ -197,7 +209,8 @@ def main(argv=None) -> int:
     if args.list:
         listed = statuses(args.list)
     else:
-        listed = {isbn: before.get(isbn, {}).get("status", "active") for isbn in items if re.fullmatch(r"\d{13}", isbn)}
+        listed = {isbn: stock_status(items[isbn]) or before.get(isbn, {}).get("status", "active")
+                  for isbn in items if re.fullmatch(r"\d{13}", isbn)}
     books, stands = {}, 0
     for isbn in sorted(set(listed) & set(items)):
         rec = record(items[isbn])
@@ -242,6 +255,10 @@ def main(argv=None) -> int:
         print(f"  new: {isbn} {books[isbn]['title']}")
     for isbn in sorted(set(before) - set(books)):
         print(f"  gone: {isbn} {before[isbn]['title']}")
+    for status in ("active", "inactive"):
+        now = [i for i in books if i in before and before[i].get("status") != status == books[i]["status"]]
+        if now:
+            print(f"  {len(now)} books are {status} now")
     if missing and args.list:
         print(f"{len(missing)} books of the list are not in the XML: {', '.join(missing)}")
     return 0

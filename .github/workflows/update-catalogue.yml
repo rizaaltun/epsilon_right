@@ -7,7 +7,8 @@ name: Update the international catalogue
 # The XML also carries prices and stock, so its address is the B2B_XML_URL
 # secret (Settings → Secrets and variables → Actions), and the XML itself is
 # never saved: only the books' details, covers and descriptions reach the site.
-# Active/Inactive stay as the last exported list set them; a new book is Active.
+# A book is Active with 10 or more copies in the XML's stock, Inactive with fewer;
+# the stock itself never reaches the site.
 # A cut-short XML (far fewer books than the page) changes nothing.
 # It saves only the catalogue's files (its book list, small covers and
 # international-catalogue/): the books never reach the site's own book pages,
