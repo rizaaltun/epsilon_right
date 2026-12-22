@@ -57,13 +57,17 @@ def render(ctx, slug: str) -> tuple:
     listed = ", ".join(names[:3]) + ("…" if len(names) > 3 else "")
     fallback = (f'{author["name"]} — author represented by {ctx.settings["site_name"]}'
                 + (f'. Titles: {listed}.' if names else "."))
+    description = seo.fuller(
+        author, seo.describe(author, author.get("bio"), fallback),
+        f'See the {"covers" if len(names) > 1 else "cover"}, book details and translation rights information.',
+        "Translation rights information and book details.", "Translation rights available.", "Rights available.")
     person = {"@type": "Person", "name": author["name"], "url": seo.url(ctx, path)}
     if author.get("photo"):
         person["image"] = seo.url(ctx, author["photo"])
     if author.get("bio"):
         person["description"] = seo.clip(author["bio"], 500)
     profile = {"@type": "ProfilePage", "url": seo.url(ctx, path), "mainEntity": person}
-    meta = seo.Seo(path=path, title=seo.share_title(author, author["name"]), description=seo.describe(author, author.get("bio"), fallback),
+    meta = seo.Seo(path=path, title=seo.share_title(author, author["name"]), description=description,
                    image=author.get("photo") or "", type="profile", jsonld=[profile, seo.breadcrumbs(ctx, [("Home", ""), ("Authors", "authors/"),
                                                                             (author["name"], path)])])
     return path, shell.page(r, path, ctx.settings, seo.title_html(ctx, author, author["name"]), main,

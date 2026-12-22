@@ -195,6 +195,17 @@ def book_seo(ctx, slug: str, path: str):
     elif not book.get("seo_description") and description in _shared_descriptions(ctx):
         # Series and short bibliographic texts repeat across books: lead with the book itself.
         description = seo.clip(f'{book["title"]} by {book["author"]}: {book.get("description") or fallback}')
+    if not book.get("seo_description") and len(description) < seo.DESCRIPTION_MIN:
+        named = f'{book["title"]} by {book["author"]}: {description}'
+        if book["title"].lower() not in description.lower() and len(named) <= seo.DESCRIPTION_LIMIT:
+            description = named
+        rights = re.sub(r"(?i)^rights sold to ", "Rights sold: ", " ".join((book.get("rights") or "").split()))
+        kind = f'{category}{" from " + book["imprint"] if book.get("imprint") else ""}'
+        description = seo.fuller(
+            book, description,
+            f"{rights}." if rights.lower().startswith("rights") else "Translation rights available.",
+            f"{kind}, represented by {ctx.settings['site_name']}." if (book.get("imprint") or " ") not in description else "",
+            f"Represented by {ctx.settings['site_name']}.", f"{category}.", "See the cover and book details.")
     image = "/" + resolve(ctx, book["cover"])[0] if book["cover"] else ""
     data = {
         "@type": "Book",

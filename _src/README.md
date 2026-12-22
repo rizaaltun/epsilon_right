@@ -50,6 +50,13 @@ Every page gets a meta description, canonical URL, Open Graph/Twitter tags and
 schema.org JSON-LD (Book, ProfilePage, NewsArticle, Event, Organization, Service,
 DigitalDocument, BreadcrumbList…). Any item's `seo_title` / `seo_description`
 override the defaults, which are derived from its content.
+A derived description shorter than 120 characters is filled up with the item's own
+facts (`seo.fuller`), since Bing reports short ones; one written in the panel is
+never changed.
+
+After each publish `.github/workflows/indexnow.yml` sends the pages that changed to
+IndexNow (Bing and others) with `tools/indexnow.py`. The `<key>.txt` file at the
+site's root is its public key: don't delete it.
 
 Book order everywhere follows each book's `order` field. A book links to its
 author's page when the author name's slug matches an author file.
