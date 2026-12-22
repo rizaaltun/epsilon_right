@@ -1,8 +1,8 @@
 """The catalogue (/international-catalogue/), in English: every book of the
 group's imprints, with its cover, grouped by imprint. A cap on each cover says
 whether the book is active or inactive. A click on a book opens a small card
-with its details. A small search box narrows the list; no links and no country
-picker: it is a catalogue to browse.
+with its details. A small search box narrows the list; no country picker: it is a catalogue to
+browse. The logo at the top leads to the site's home page.
 
 The list and the classic details (author, imprint, category, binding, pages,
 size, publication date, language, original title, translators, illustrators,
@@ -13,8 +13,10 @@ status from the group's list. The Turkish values are put into English here
 
 For the books in the group's ONIX feed (content/urunler/onix.json, written by
 _src/tools/urun_onix.py) the feed's format, size, weight and date are used
-instead, and the card also has the description in English and Turkish. When a
-title is also on this site (same ISBN), its English title is shown.
+instead, and the card also has the description in English and Turkish. A book
+the feed has no English for gets the English translated from its Turkish
+description (content/urunler/translations.json, tools/urun_ceviri.py) when there
+is one. When a title is also on this site (same ISBN), its English title is shown.
 
 Covers: assets/images/urunler/<isbn>.webp thumbnails when they exist (made by
 _src/tools/urun_kapaklari.py), otherwise the cover on epsilonyayingrubu.com.
@@ -39,6 +41,9 @@ LOGOS = "assets/images/imprints"  # <imprint slug>.webp, made by tools/urun_logo
 LOGO_ORDER = ["epsilon-yayinevi", "nemesis-kitap", "okuyan-us-yayinlari", "kafka-kitap", "barometre", "diplomat",
               "nora-kitap", "serenad-yayinevi", "ucan-fil-yayinlari", "masalperest", "okuyan-koala", "senpai"]
 ONIX = "_src/content/urunler/onix.json"
+# {"books": {isbn: [paragraphs]}}: English descriptions translated from the Turkish ones
+# (tools/urun_ceviri.py), for the books the feed has no English for
+TRANSLATIONS = "_src/content/urunler/translations.json"
 TITLES = "_src/content/urunler/titles.json"  # {isbn: title} chosen by hand, used as they are
 LOGO = "assets/images/epg-logo-en-white.svg"
 FORMATS = {"BB": "Hardback", "BC": "Paperback", "BE": "Spiral bound", "BH": "Board book", "BA": "Book"}
@@ -89,7 +94,8 @@ CATEGORIES = {
     "Yan Boyama": "Sprayed Edges Edition", "Board Book": "Board Books",
     "Polisiye/Gizem": "Crime & Mystery", "Medya/İletişim": "Media & Communication", "Gezi": "Travel",
     "Siyaset": "Politics", "Teknoloji": "Technology", "Sanat Tarihi": "Art History",
-    "Kategori Yok": "", "Sömestr": "", "8 Mart Kitapları": "", "SETLER": "", "Saftirik": "",
+    "Kategori Yok": "", "Sömestr": "", "8 Mart Kitapları": "", "Yılbaşı Kitapları": "",
+    "SETLER": "", "Saftirik": "",
     "Hayatı Anlamak Serisi": "", "Nihan Kaya Üçleme": "", "Odyssey Kitapları": "", "Warcraft Serisi": "",
     "Briar Kampüsü Serisi": "", "Okuyan Us": "", "Hareketli Liste": "",
 }
@@ -280,6 +286,11 @@ def _onix(root: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8")).get("books", {}) if path.exists() else {}
 
 
+def _translations(root: Path) -> dict:
+    path = root / TRANSLATIONS
+    return json.loads(path.read_text(encoding="utf-8")).get("books", {}) if path.exists() else {}
+
+
 def _size(feed: dict) -> str:
     sides = [feed.get("width"), feed.get("height")]
     if not all(sides):
@@ -291,18 +302,77 @@ def _size(feed: dict) -> str:
 
 _GLUED = re.compile(r"(?<=[a-zçğıöşü][.!?…])(?=[A-ZÇĞİÖŞÜ][a-zçğıöşü])")
 
+# The B2B texts often end with the book's künye ("Hamur Tipi : 2. HamurSayfa Sayısı :
+# 142Ebat : 13,5 x 21"), which the card shows anyway; the translations carry it over
+# ("Paper type: 2nd grade. Pages: 142. Size: 13.5 x 21"). Labels, in both languages:
+KUNYE_TR = ["İnce Kapak", "Hamur Tipi", "Kağıt Bilgisi", "Kâğıt Bilgisi", "Kağıt Cinsi", "Kâğıt Cinsi", "Kağıt",
+            "Kâğıt", "Sayfa Sayısı", "Sayfa", "Ebat", "Kitap Boyutları", "Boyut", "ISBN No", "ISBN", "Barkod No",
+            "BARKOD No", "Barkod no", "Barkod", "Bandrol", "Basım Tarihi", "Basım Bilgisi", "Basım Yeri", "Basım No",
+            "Baskı Sayısı", "İlk Baskı Yılı", "Baskı Yılı", "Çıkış Tarihi", "Çıkış tarihi", "Yayın Tarihi",
+            "Orijinal Dili", "Orijinal Dil", "Orijinal Adı", "Orijinal Ad", "Orjinal Adı", "Dili", "Dil", "Yayınevi",
+            "Yazar", "Editör", "Yayıma Hazırlayan", "Yayına Hazırlayan", "Çeviren", "Çevirmen", "Resimleyen", "Çizer",
+            "Türü", "Cilt Bilgisi", "Cilt Tipi", "Ciltli", "Kapak", "Medya Cinsi", "Fiyat"]
+KUNYE_EN = ["Paper type", "Paper", "Pages", "Page count", "Number of pages", "Size", "Dimensions", "Book dimensions",
+            "Book size", "ISBN No", "ISBN", "Barcode No", "Barcode", "Banderole", "Publication date", "Printing date",
+            "Print date", "Release date", "Edition", "Printing", "Print run", "First published", "First edition",
+            "Year of publication", "Year of first printing", "Language", "Original language", "Original title",
+            "Publisher", "Author", "Editor", "Editors", "Edited by", "Translator", "Translated by", "Translation",
+            "Translated from the English by", "Illustrator", "Illustrated by", "Genre", "Binding", "Cover",
+            "Media type", "Price", "Prepared for publication by", "Place of printing"]
 
-def _texts(books: list, feed_books: dict) -> dict:
+
+def _labels(labels: list, flags=0):
+    alt = "|".join(re.escape(label) for label in sorted(labels, key=len, reverse=True))
+    # at the start, after a space or a mark, or glued to the text before it ("HamurSayfa Sayısı :")
+    return re.compile(rf"(?:^|(?<=[^\wçğıöşüÇĞİÖŞÜ]|[a-zçğıöşü0-9.)]))(?:{alt})(?:\s*\([^)]*\))?\s*:", flags)
+
+
+_KUNYE = {
+    "tr": (_labels(KUNYE_TR),
+           # the same künye without colons ("Dil Türkçe Kâğıt Cinsi 1. Hamur …")
+           re.compile(r"\s*\bDil (?:Türkçe|İngilizce) Kâğıt Cinsi\b.*$"),
+           re.compile(r"\s*\((?:Tanıtım Bülteninden|Arka Kapak(?:tan)?)\)\s*$")),
+    "en": (_labels(KUNYE_EN, re.I),  # the feed's English writes "Paper Type", "Page Count"
+           re.compile(r"^\s*(?:Hardback|Paperback)\.?\s*$"),
+           re.compile(r"\s*\(From the (?:publisher'?s blurb|promotional bulletin|press release)\)"
+                      r"(?:\s*(?:Hardback|Paperback)\.?)?\s*$", re.I)),
+}
+
+
+def _without_kunye(paragraphs: list, language: str) -> list:
+    """The paragraphs without the künye at their end: cut at the first label
+    that has another label after it, or that ends the paragraph within 80
+    letters; "(Tanıtım Bülteninden)" before it goes too."""
+    labels, bare, blurb = _KUNYE[language]
+    out = []
+    for p in paragraphs:
+        cut = next((m.start() for m in labels.finditer(p)
+                    if len(labels.findall(p, m.start())) >= 2 or len(p) - m.start() <= 80), None)
+        if cut is not None:
+            p = p[:cut]
+        p = blurb.sub("", bare.sub("", p)).strip()
+        if p:
+            out.append(p)
+    return out
+
+
+def _texts(books: list, feed_books: dict, translated: dict = None) -> dict:
     """{isbn: {"en": [...], "tr": [...]}}: the description paragraphs. English
-    from the feed; Turkish from the feed (written properly, see tools/urun_onix.py,
-    and in paragraphs), else from the B2B XML. The group's texts often lost the
-    line break between two sentences ("yolu var.Lyra"); a space goes back there."""
+    from the feed, else translated from the Turkish (content/urunler/translations.json);
+    Turkish from the feed (written properly, see tools/urun_onix.py, and in
+    paragraphs), else from the B2B XML. The group's texts often lost the line
+    break between two sentences ("yolu var.Lyra"); a space goes back there. The
+    künye at the end of a text is left out (_without_kunye), and a Turkish
+    text that is then only the book's title is no description."""
     out = {}
     for book in books:
         feed = feed_books.get(book["isbn"], {})
         turkish = feed.get("description_tr") or book.get("description_tr") or []
-        texts = {"en": [_clean(p) for p in feed.get("description") or [] if _clean(p)],
-                 "tr": [_GLUED.sub(" ", _clean(p)) for p in turkish if _clean(p)]}
+        english = feed.get("description") or (translated or {}).get(book["isbn"]) or []
+        turkish = _without_kunye([_GLUED.sub(" ", _clean(p)) for p in turkish if _clean(p)], "tr")
+        if tr_lower(" ".join(turkish)).rstrip(" .") == tr_lower(_clean(book["title"])):
+            turkish = []
+        texts = {"en": _without_kunye([_clean(p) for p in english if _clean(p)], "en"), "tr": turkish}
         texts = {k: v for k, v in texts.items() if v}
         if texts:
             out[book["isbn"]] = texts
@@ -461,7 +531,7 @@ def render(ctx) -> dict:
     # The descriptions are most of the data, so a card fetches them when it opens.
     # In ten files by the ISBN's last digit, so a card fetches only its own tenth.
     shards = {str(d): {} for d in range(10)}
-    for isbn, entry in _texts(books, feed_books).items():
+    for isbn, entry in _texts(books, feed_books, _translations(Path(ctx.root))).items():
         shards[isbn[-1]][isbn] = entry
     texts = {f"{PATH}texts/{d}.json": json.dumps(s, ensure_ascii=False, separators=(",", ":")) + "\n"
              for d, s in shards.items()}
@@ -482,7 +552,8 @@ def render(ctx) -> dict:
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&display=swap">\n'
         f"<style>{css}</style></head><body>\n"
-        f'<header class="mast"><img src="/{LOGO}" alt="Epsilon Publishing Group" width="116" height="50"></header>\n'
+        f'<header class="mast"><a href="/" aria-label="Epsilon Publishing Group home page">'
+        f'<img src="/{LOGO}" alt="Epsilon Publishing Group" width="116" height="50"></a></header>\n'
         '<div class="hero"><p class="eyebrow">Epsilon Publishing Group</p>'
         f'<h1><a class="home" href="/{PATH}" title="Show every imprint">Catalogue</a></h1>'
         f'<a class="dl" href="/{LIST_FILE}" download><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">'

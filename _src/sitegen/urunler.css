@@ -8,6 +8,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .mast{background:var(--ink);height:104px;display:flex;align-items:center;justify-content:center}
 .mast img{display:block;height:50px;width:auto}
+.mast a{display:block;border-radius:4px}.mast a:focus-visible{outline:2px solid #fff;outline-offset:6px}
 .hero{max-width:1540px;margin:0 auto;padding:60px 6% 40px}
 .eyebrow{margin:0 0 14px;font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
 h1{margin:0 0 18px;font:400 clamp(44px,6.4vw,84px)/1 var(--serif);letter-spacing:-2px}
