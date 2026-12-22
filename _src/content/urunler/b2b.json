@@ -3428,7 +3428,7 @@
    "title": "Akıllı Yatırımcı",
    "author": "Benjamin Graham",
    "imprint": "Epsilon Yayınevi",
-   "category": "Ekonomi / Yönetim",
+   "category": "Ekonomi / Yönetim,Yılbaşı Kitapları",
    "pages": 648,
    "size": [
     135,
@@ -4890,7 +4890,7 @@
    "title": "Şarap Tutkununun El Kitabı",
    "author": "Melissa Monosoff",
    "imprint": "Epsilon Yayınevi",
-   "category": "Yeme / İçme",
+   "category": "Yeme / İçme,Yılbaşı Kitapları",
    "pages": 166,
    "size": [
     135,
@@ -5508,7 +5508,7 @@
     "Kar yüzünden okul tatil olunca Greg Heffley'nin mahallesi karla kaplı bir savaş alanına dönüştü. Rakip gruplar toprak için savaşıyor, kardan devasa kaleler inşa ediyor ve destansı kartopu savaşları yapıyorlar. Hedefte ise Greg ile onun en iyi arkadaşı Rowley Jefferson var.",
     "Bu, Greg ve Rowley'nin eriyen bir mahallede savaşan çeteleri yönettiği, müttefiklerin ve ihanetlerin olduğu tehlikeli bir savaş. Kar kalktığında, Greg ve Rowley birer kahraman mı olacaklar, yoksa sadece hayatta kalmayı mı başaracaklar?"
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786051734903": {
    "title": "Ateşin Oğlu 2 - Kül",
@@ -7455,7 +7455,7 @@
    "title": "Taht Oyunları Resimli Özel Baskı",
    "author": "George R. R. Martin",
    "imprint": "Epsilon Yayınevi",
-   "category": "Fantastik",
+   "category": "Fantastik,Yılbaşı Kitapları",
    "pages": 832,
    "size": [
     150,
@@ -9318,7 +9318,7 @@
    "title": "Meleklerin Payı - Bir Viski Macerası",
    "author": "Burkay Adalığ",
    "imprint": "Epsilon Yayınevi",
-   "category": "Yeme / İçme",
+   "category": "Yeme / İçme,Yılbaşı Kitapları",
    "pages": 304,
    "size": [
     210,
@@ -9336,21 +9336,8 @@
    "title": "Meleklerin Payı - Viski Tadım Defteri",
    "author": "Burkay Adalığ",
    "imprint": "Epsilon Yayınevi",
-   "category": "Yeme / İçme",
-   "pages": 96,
-   "size": [
-    120,
-    160
-   ],
-   "published": "2021-02",
-   "language": "Türkçe",
-   "translators": [
-    "Cemil Üzen"
-   ],
+   "category": "Yeme / İçme,Yılbaşı Kitapları",
    "cover": "https://www.epsilonyayingrubu.com/Icerik/Gorsel/Urun/9786051736686.jpg",
-   "description_tr": [
-    "Viski ve distile içkiler kültürü uzmanı Dr. Burkay Adalığ'ın hazırladığı Meleklerin Payı - Viski Tadım Defteri viski deneyiminizi kayıt altına almanızı, viski kültürünüzü geliştirmenizi ve daha bilinçli bir tüketici olmanızı sağlayacak. Pek çok insan viski dendiğinde tek bir tat ve kokuya sahip bir içkiyi düşünse de aslında farklı viskilerin çok çeşitli koku ve damak profilleri var. İçtiğiniz her şişenin sizde yarattığı izlenimi bu deftere kaydetmek, arada bir eski notlarınızı ve puanlarınıza geri dönüp incelemek viski deneyiminizi bambaşka bir noktaya taşıyacak. Bu defterde viski tadım tüyolarının yanı sıra Türkiye'nin ilk \"viski tadım çarkı\"nı da bulacaksınız. Pratik ve akılcı tasarımıyla not tutmayı kolaylaştıran Meleklerin Payı - Viski Tadım Defteri, yanınızdan ayıramayacağınız \"viski hafızanız\" olacak."
-   ],
    "status": "active"
   },
   "9786051736693": {
@@ -12594,7 +12581,7 @@
    "title": "Bir Kış Rüyası",
    "author": "Debbie Macomber",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 176,
    "size": [
     135,
@@ -13132,7 +13119,7 @@
    "title": "İmbikten Kadehe",
    "author": "Burkay Adalığ",
    "imprint": "Epsilon Yayınevi",
-   "category": "Yeme / İçme",
+   "category": "Yeme / İçme,Yılbaşı Kitapları",
    "pages": 360,
    "size": [
     135,
@@ -14378,7 +14365,7 @@
    "title": "Kahve Soğumadan Önce",
    "author": "Toshikazu Kawaguchi",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 200,
    "size": [
     135,
@@ -14677,7 +14664,7 @@
    "title": "Bir Hayal Yeter",
    "author": "Debbie Macomber",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 336,
    "size": [
     135,
@@ -14698,7 +14685,7 @@
    "title": "Evinizdeki Barmen",
    "author": "Shane Carley",
    "imprint": "Epsilon Yayınevi",
-   "category": "Yeme / İçme",
+   "category": "Yeme / İçme,Yılbaşı Kitapları",
    "pages": 368,
    "size": [
     165,
@@ -16969,7 +16956,7 @@
    "title": "İnsanın Anlam Arayışı",
    "author": "Viktor E. Frankl",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Psikoloji",
+   "category": "Psikoloji,Yılbaşı Kitapları",
    "pages": 176,
    "binding": "Karton Kapak",
    "size": [
@@ -16990,7 +16977,7 @@
    "description_tr": [
     "20. yüzyılın önde gelen psikiyatrlarından Viktor E. Frankl, otuzun üzerinde yabancı dile çevrilen ve bütün dünyada 15 milyondan fazla satan İnsanın Anlam Arayışı'nda, kurucusu olduğu logoterapi'nin ilkelerini, İkinci Dünya Savaşı sırasında bir toplama kampındaki deneyimleri eşliğinde anlatmaktadır. Okurlar, Frankl'ın tasvir ettiği toplama kampının, dünyayı daha büyük bir hapishane olarak kavramamızı sağlayacak parlak bir metafora dönüştüğünü fark edecektir. Gasset, Heidegger ve Sartre'dan aşina olduğumuz düşünceler ışığında, varoluşun çetin koşullarında \"anlam\"ı keşfetmemize yardım edecek süreci anlatan Frankl, \"İnsanı insan yapan nedir?\" sorusuna da yanıt vermeye çalışıyor…"
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786054054213": {
    "title": "Haram",
@@ -17640,7 +17627,7 @@
    "title": "Olduğu Kadar",
    "author": "Feyyaz Yiğit",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 182,
    "size": [
     135,
@@ -18293,7 +18280,7 @@
    "description_tr": [
     "\"Romanın isimsiz anlatıcısı cüretli postmodern sesiyle konuşurken, yalnızca Vladimir Nabokov ve Ralph Ellison'ın değil, Yeraltından Notlar'ın Dostoyevski'sinin de sesini yankılıyor.\" Joyce Carol Oates Vietnam asıllı Amerikalı yazar Nguyen'den edebiyat dünyasında büyük yankı uyandıran, hakları otuza yakın ülkeye satılan ve yirmiden fazla yılın kitabı seçkisinde yer alan sarsıcı bir ilk roman. Pek çok prestijli ödüle layık görülen Sempatizan, bir gerilim romanının heyecanı ve Saul Bellow'la karşılaştırılan tarzıyla insanın ayaklarını yerden kesen bir dostluk ve ihanet destanı. Çift taraflı çalışan komünist bir ajan, kendi deyimiyle \"çifte akıllı\" bir adam olan hikâyenin anlatıcısı, Saygon'un düşüşünden sonra Amerika'ya gelerek Los Angeles'taki diğer sürgün Vietnamlılarla birlikte yeni bir yaşam kurmaya çalışırken, bir yandan da Vietnam'daki komünist üstlerine gizlice raporlar gönderen Yarı Fransız yarı Vietnamlı bir istihbarat subayıdır. Sempatizan, hem kimlik ve göçmenlik üzerine çok yoğun bir keşif yolculuğu, hem insanı esir alan bir casusluk romanı, hem de güçlü bir aşk ve dostluk hikâyesi. \"Şefkatin yanı sıra taşıdığı çocuksu coşkusuyla bu roman, insana kitapların ne kadar büyük olabileceğini hatırlatıyor.\" The Guardian 2016 Pulitzer Edebiyat Ödülü Andrew Carnegie Kurmacada Mükemmellik Madalyası 2016 Edgar En İyi İlk Roman Ödülü 2016 PEN/Faulkner Ödülü Finalisti 2016 Dayton Edebiyat Barış Ödülü 2015 Kurmaca Merkezi İlk Roman Ödülü 2015-2016 Asya/Pasifik Amerikası Edebiyat Ödülü 2016 California İlk Kurmaca Kitap Ödülü 2017 Asya Amerika Çalışmaları Birliği Yaratıcı Yazıda En İyi Kitap Ödülü MacArthur ve Guggenheim Fellowship Ödülleri New York Times Çok Satanı"
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786054820368": {
    "title": "Kent Bizim",
@@ -19557,22 +19544,25 @@
    "author": "Ralph Waldo Emerson",
    "imprint": "Okuyan Us Yayınları",
    "category": "Felsefe",
-   "pages": 183,
+   "pages": 232,
+   "binding": "Karton Kapak",
    "size": [
     135,
     195
    ],
    "published": "2013-02",
    "language": "Türkçe",
+   "original_title": "Self-Reliance and Other Essays",
+   "original_language": "İngilizce",
    "translators": [
-    "F. Cihan Dansuka"
+    "Damla Atamer"
+   ],
+   "editors": [
+    "Ceren Hasanoğlu"
    ],
    "cover": "https://www.epsilonyayingrubu.com/Icerik/Gorsel/Urun/9786055134006.jpg",
    "description_tr": [
-    "“Kendimi Emerson’a o denli yakın buluyorum ki onu övmekten çekiniyorum, çünkü kendimi övmüş gibi olmaktan korkuyorum.” -Friedrich Nietzche",
-    "Bu kitap, düşünce tarihinin önemli isimlerinden Amerikalı düşünür Ralph Waldo Emerson’ın Türkçede ilk kez yayımlanmış denemelerinden oluşuyor. Aynı zamanda büyük bir yazar-şair olan Emerson, aralarında Walt Whitman, Emily Dickinson, Edwin Arlington Robinson, Wallace Stevens, Hart Crane ve Robert Frost’un bulunduğu uzun bir dizi Amerikan şairine ilham verdi. Düşünceleri ise John Dewey, George Santayana, Friedrich Nietzsche ve William James gibi filozofların felsefesini etkiledi.",
-    "“Her insan, evrensel aklın vücut bulmuş bir başka halidir. Bütün nitelikleri insanın içinde mevcuttur.” (Kitaptan)",
-    "“Bazı kitaplar kişiyi ve onun hayatının yönünü değiştirme potansiyeli taşır. Başka türlü bakmaya, başka türlü düşünmeye başka türlü hissetmeye ve bambaşka biçimde görmeye giden yolların tam kavşağında durur bu tür metinler. Emerson’un âdeta tarafsızlık suyuyla yıkadığı düşüncelerini bu yüzden çok önemsiyorum ve şiddetle öneriyorum.”"
+    "\"Kendimi Emerson'a o denli yakın buluyorum ki onu övmekten çekiniyorum, çünkü kendimi övmüş gibi olmaktan korkuyorum.\" -Friedrich Nietzche Bu kitap, düşünce tarihinin önemli isimlerinden Amerikalı düşünür Ralph Waldo Emerson'ın Türkçede ilk kez yayımlanmış denemelerinden oluşuyor. Aynı zamanda büyük bir yazar-şair olan Emerson, aralarında Walt Whitman, Emily Dickinson, Edwin Arlington Robinson, Wallace Stevens, Hart Crane ve Robert Frost'un bulunduğu uzun bir dizi Amerikan şairine ilham verdi. Düşünceleri ise John Dewey, George Santayana, Friedrich Nietzsche ve William James gibi filozofların felsefesini etkiledi. \"Her insan, evrensel aklın vücut bulmuş bir başka halidir. Bütün nitelikleri insanın içinde mevcuttur.\" (Kitaptan) \"Bazı kitaplar kişiyi ve onun hayatının yönünü değiştirme potansiyeli taşır. Başka türlü bakmaya, başka türlü düşünmeye başka türlü hissetmeye ve bambaşka biçimde görmeye giden yolların tam kavşağında durur bu tür metinler. Emerson'un âdeta tarafsızlık suyuyla yıkadığı düşüncelerini bu yüzden çok önemsiyorum ve şiddetle öneriyorum.\""
    ],
    "status": "active"
   },
@@ -19770,7 +19760,7 @@
    "title": "Aptal",
    "author": "Feyyaz Yiğit",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 192,
    "size": [
     129,
@@ -20874,7 +20864,7 @@
    "title": "8 - 9 Senedir Kendimi İyi Hissetmiyorum",
    "author": "Feyyaz Yiğit",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 284,
    "size": [
     130,
@@ -22777,7 +22767,7 @@
    "title": "Aşk Dileği",
    "author": "Jill Shalvis",
    "imprint": "Nemesis Kitap",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 360,
    "size": [
     135,
@@ -23241,7 +23231,7 @@
     "Tutkulu ve cesur bir savaşçı olan Kenneth Sutherland gerçek bir şampiyondur. Savaşmakta yetenekli ve kazanmak için daima istekli olan Kenneth, hayatının en büyük meydan okumasına sonunda hazırdır: İskoçya kralının gizli ordusunda bir yer edinecek ve kusursuz bir savaşçı olduğunu ispatlayacaktır. Zafer çok yakındır fakat masum güzelliğiyle dikkatini çeken genç bir kadın yüzünden her şey tepetaklak olmak üzeredir.",
     "Mary teslimiyetinin sadece bir gece süreceğine dair kendine söz verir. Kenneth Sutherland ile geçireceği tek bir gece: Söz yok, kalp kırıklığı yok… Zorlukla kazandığı bağımsızlığından vazgeçmeyeceğine yemin eden genç kadın, kaderinin kontrolünü elinde tutmaya kararlıdır. Ancak her nazik dokunuş ve kalp atışlarını hızlandıran her öpücük, Kenneth’a karşı koymasını imkânsız hale getirir ve Mary daha fazlasını istemeye başlar. Cesur savaşçının kalbini kazanmaya kararlıdır, ancak aşkı uğruna bağımsızlığından vazgeçebilecek midir?"
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786057649454": {
    "title": "Gitmek De Kalmak Da Zor Geldiğinde",
@@ -24303,7 +24293,7 @@
    "description_tr": [
     "Kendini tanımak, Yaratıcı'yı bilmeye yardım eder. Yaratıcı'yı bilmekse sizi sınırlardan arınmış kılar. \"Yaratıcı'ya bağlı olduğumu veya bunun sadece kendi düşüncelerim olup olmadığını nasıl anlarım?\" sorusu aklınızı kurcalıyorsa, düşünceleriniz ile ilahi ilham arasındaki farkı bilmek için önce kendinizi tanımalısınız. Bu ThetaHealing® rehberi, size kendinizi tanımayı öğretecek ve böylelikle farkı anlayıp Yaratıcı ile net ve aydınlanmış bir iletişim kurabileceksiniz. Vianna Stibal bu kitapta, Yaradan'ın enerjisine tam olarak bağlanmanızı engelleyen inanç sistemlerinin içsel yönlerini, bilinçaltı benliğini nasıl tanıyacağınızı ve kendi zihninizi nasıl yönlendireceğinizi göstermek için; güçlü öğretileri, yüklemeleri, alıştırmaları ve kendi deneyimlerini sizlerle paylaşıyor. Yaratıcı her zaman saf, mükemmel sevginin bulunduğu yerden iletişim kurar. Vianna, bu bağı deneyimlemeniz ve güçlendirmeniz için güçlü bir yol haritası sunuyor. Artık siz de sınırları kaldırabilirsiniz. VIANNA STIBAL bir ressam, yazar, eğitmen ve sezgisel okuyucudur. Merkezi Montana, Amerika'da bulunan şifa paradigmasını tüm dünyaya yaymaya kararlıdır ve 180'den fazla ülkede çalışan ThetaHealing® eğitmenlerini, uygulayıcılarını eğitmiştir. Vianna her ırktan, inançtan ve dinden insana ThetaHealing®'i öğretmek için dünya çapında seminerler düzenlemektedir."
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786057649942": {
    "title": "Sonsuz Öpücük",
@@ -25431,7 +25421,7 @@
     "APA * Amerikan Psikoloji Derneği",
     "Kurulduğu 1892 yılından bugüne 134 binden fazla psikiyatrist, psikolog, araştırmacı, eğitimci, danışman ve öğrenci üyesiyle, dünyanın en büyük bilimsel ve profesyonel psikoloji topluluğudur. APA, bünyesine kattığı Magination Press yoluyla, çocuk ruh sağlığı alanında uzmanlaşmış profesyoneller tarafından yazılmış kitaplar yayımlamaktadır."
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786059318549": {
    "title": "Sessizlik",
@@ -29234,7 +29224,7 @@
    "title": "Büyük Panda ve Küçük Ejderha",
    "author": "James Norbury",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 144,
    "size": [
     170,
@@ -29454,7 +29444,7 @@
    "title": "Tarih Atlası",
    "author": "Thiago de Moraes",
    "imprint": "Epsilon Yayınevi",
-   "category": "12 Yaş Üstü,Tarih",
+   "category": "12 Yaş Üstü,Tarih,Yılbaşı Kitapları",
    "pages": 96,
    "size": [
     280,
@@ -29598,7 +29588,7 @@
    "title": "Kralların Çarpışması Resimli Özel Baskı",
    "author": "George R. R. Martin",
    "imprint": "Epsilon Yayınevi",
-   "category": "Fantastik",
+   "category": "Fantastik,Yılbaşı Kitapları",
    "pages": 936,
    "size": [
     150,
@@ -33473,7 +33463,7 @@
    "title": "Ateş ve Kan (özel edisyon)",
    "author": "George R. R. Martin",
    "imprint": "Epsilon Yayınevi",
-   "category": "Fantastik",
+   "category": "Fantastik,Yılbaşı Kitapları",
    "pages": 664,
    "size": [
     150,
@@ -33613,7 +33603,7 @@
    "title": "Yeni Yıl Dileği",
    "author": "Debbie Macomber",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 208,
    "size": [
     135,
@@ -33816,7 +33806,7 @@
    "title": "Maltın Peşinde (Karton Kapak)",
    "author": "Burkay Adalığ",
    "imprint": "Epsilon Yayınevi",
-   "category": "Yeme / İçme",
+   "category": "Yeme / İçme,Yılbaşı Kitapları",
    "pages": 392,
    "size": [
     160,
@@ -35109,7 +35099,7 @@
    "description_tr": [
     "Ortalama insan ömrü hem saçma bir şekilde hem de aşırı derecede kısadır: 80 yaşına kadar yaşarsanız, dünyada yaklaşık dört bin haftanız vardır. Dört bin haftayı en iyi nasıl kullanmalıyız? Elbette kimsenin zamanın yeterli olmadığını söylemesine gerek yok. Uzayan yapılacaklar listelerimiz, aşırı dolu mail kutularımız, dikkatimizin dağılmasına karşı mücadelemiz ve dikkat süremizin kısaldığı hissine takıntılıyızdır; yine de bu sorunların aslında sınırlı hayatımızı nasıl yöneteceğimize dair bir zaman yönetimi probleminden kaynaklandığını nadiren düşünürüz. Dört Bin Hafta, zamanla olan mücadelemizin geçmişini, bugününü ve geleceğini kapsayacak bir şekilde felsefe, edebiyat ve psikolojiden yararlanarak harmanlayan, heyecan uyandırıcı, sürükleyici ve son derece gerçekçi bir araştırma. Pratik ipuçlarının çok daha ötesinde, zaman algımızı dönüştürecek eşsiz bir perspektif sunmaktadır. Antik filozofların, rahiplerin, sanatçıların ve yazarların, İskandinav sosyal reformcuların, Budist teknoloji uzmanlarının bakış açısından yararlanan Oliver Burkeman, zamanla ilişkimizi yeniden düzenlemeyi ve bizi alelade zaman anlayışının pençesinden kurtarmayı hedefliyor"
    ],
-   "status": "inactive"
+   "status": "active"
   },
   "9786254143304": {
    "title": "Pax 2: Eve Dönüş",
@@ -35493,7 +35483,7 @@
    "title": "Kahve Soğumadan Önce 2 Kafeden Hikayeler",
    "author": "Toshikazu Kawaguchi",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 184,
    "size": [
     135,
@@ -35564,7 +35554,7 @@
    "title": "Yolculuk - Bir Büyük Panda ve Küçük Ejderha",
    "author": "James Norbury",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 168,
    "size": [
     170,
@@ -36834,7 +36824,7 @@
    "title": "Zen Öğreten Kedi",
    "author": "James Norbury",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 176,
    "binding": "Sert Kapak",
    "size": [
@@ -38041,7 +38031,7 @@
     "TÜM DÜNYADA MİLYONLARCA OKURUN GÖNLÜNE TAHT KURAN NATALIE, HEYECAN DOLU BİR MACERAYLA TEKRAR ARAMIZDA!",
     "Natalie hayatında ilk kez kendinden oldukça emin. Yetenekleri fark ediliyor, onu seven ve destekleyen arkadaşları da yanı başında. Tabii bir de Derek var! Ancak tam da onunla daha fazla zaman geçirme hayalleri kurarken sadece arkadaş kalabileceklerini öğrenince işler hızla sarpa sarar ve özgüveni, şüphelerinin arasında gözden kaybolmaya başlar… Kırık kalbini toparlamaya çalışan Natalie, arkadaşlarından bir süreliğine uzaklaşınca her şeyin daha da kötüye gittiğini görüp kendine önemli bir soru soracaktır: Yakın dostları mı seçmeli, “ekşi üzümleri” mi? Sevimli ve çılgın kahramanımızın vereceği yanıt, bu güzel hikâyeyi tüm okurlar için unutulmaz bir biçimde sonlandıracak…"
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786254144622": {
    "title": "Bedenimiz Hakkında Bİlmen Gereken 100 Şey",
@@ -38976,7 +38966,7 @@
    "title": "Keşif Atlası",
    "author": "Thiago de Moraes",
    "imprint": "Epsilon Yayınevi",
-   "category": "12 Yaş Üstü,Tarih",
+   "category": "12 Yaş Üstü,Tarih,Yılbaşı Kitapları",
    "pages": 96,
    "size": [
     270,
@@ -40159,7 +40149,7 @@
    "title": "Bira Tutkununun El Kitabı",
    "author": "Ellen Goldstein",
    "imprint": "Epsilon Yayınevi",
-   "category": "Yeme / İçme",
+   "category": "Yeme / İçme,Yılbaşı Kitapları",
    "pages": 164,
    "size": [
     110,
@@ -40683,7 +40673,7 @@
    "title": "3-2-1 Kokteyl Hazır!",
    "author": "Ceren Key",
    "imprint": "Epsilon Yayınevi",
-   "category": "Yeme / İçme",
+   "category": "Yeme / İçme,Yılbaşı Kitapları",
    "cover": "https://www.epsilonyayingrubu.com/Icerik/Gorsel/Urun/9786254145834.jpg",
    "description_tr": [
     "3-2-1 Kokteyl Hazır!",
@@ -40905,7 +40895,7 @@
    "title": "Kadehte Rakı Beyazı",
    "author": "Burkay Adalığ",
    "imprint": "Epsilon Yayınevi",
-   "category": "Yeme / İçme",
+   "category": "Yeme / İçme,Yılbaşı Kitapları",
    "pages": 240,
    "size": [
     215,
@@ -42040,7 +42030,7 @@
    "title": "Kahve Tutkununun El Kitabı",
    "author": "Candace Rose Rardon",
    "imprint": "Epsilon Yayınevi",
-   "category": "Yeme / İçme",
+   "category": "Yeme / İçme,Yılbaşı Kitapları",
    "pages": 183,
    "size": [
     110,
@@ -42090,7 +42080,7 @@
    "title": "Noel Ruhu",
    "author": "Debbie Macomber",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 188,
    "size": [
     135,
@@ -43658,7 +43648,7 @@
    "title": "Mitoloji Atlası",
    "author": "Thiago de Moraes",
    "imprint": "Epsilon Yayınevi",
-   "category": "12 Yaş Üstü,Tarih",
+   "category": "12 Yaş Üstü,Tarih,Yılbaşı Kitapları",
    "pages": 90,
    "binding": "Sert Kapak",
    "size": [
@@ -43868,7 +43858,7 @@
     "olsun, keyifle okuyabileceğiniz mükemmel bir hikâye.\"",
     "—Booklist"
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786254146930": {
    "title": "Bulaşma Eşiği: Hayvan Hastalıkları ve Bir Sonraki",
@@ -45668,7 +45658,7 @@
    "title": "Anılar Solmadan Önce",
    "author": "Toshikazu Kawaguchi",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 233,
    "binding": "Karton Kapak",
    "size": [
@@ -45698,7 +45688,7 @@
    "title": "Elveda Demeden Önce",
    "author": "Toshikazu Kawaguchi",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 168,
    "binding": "Karton Kapak",
    "size": [
@@ -45722,7 +45712,7 @@
     "Toshikazu Kawaguchi, sevgi, kayıp ve bağışlama üzerine kurduğu büyüleyici serisi Kahve Soğumadan Önce'nin dördüncü kitabıyla bir kez daha karşınızda… Her sayfa bir veda kadar hüzünlü, beklenmedik zamanlarda gelen o güzel buluşmalar kadar da umut dolu.",
     "Elveda Demeden Önce, sevmenin, affetmenin ve vedalaşmanın inceliğini fısıldıyor: Bazı ayrılıklar, kalmanın başka bir yoludur."
    ],
-   "status": "inactive"
+   "status": "active"
   },
   "9786254147463": {
    "title": "Kıyıya Vuran Düşler",
@@ -46098,7 +46088,7 @@
    "title": "World Of Warcraft - Sylvanas",
    "author": "Christie Golden",
    "imprint": "Epsilon Yayınevi",
-   "category": "Bilim Kurgu / Fantastik,Warcraft Serisi",
+   "category": "Bilim Kurgu / Fantastik,Warcraft Serisi,Yılbaşı Kitapları",
    "pages": 438,
    "binding": "Karton Kapak",
    "size": [
@@ -46169,7 +46159,7 @@
    "title": "Hayat Çok Kısa",
    "author": "Abby Jimenez",
    "imprint": "Epsilon Yayınevi",
-   "category": "Aşk Romanları,Yan Boyama",
+   "category": "Aşk Romanları,Yan Boyama,Yılbaşı Kitapları",
    "pages": 364,
    "binding": "Karton Kapak",
    "size": [
@@ -46353,7 +46343,7 @@
    "title": "Isadora Moon ve Peri Ayazı Festivali",
    "author": "Harriet Muncaster",
    "imprint": "Epsilon Yayınevi",
-   "category": "6-12 Yaş",
+   "category": "6-12 Yaş,Yılbaşı Kitapları",
    "pages": 176,
    "binding": "Karton Kapak",
    "size": [
@@ -46640,7 +46630,7 @@
    "title": "Aurelian Serisi - Ateşten Doğan",
    "author": "Rosaria Munda",
    "imprint": "Epsilon Yayınevi",
-   "category": "Bilim Kurgu / Fantastik",
+   "category": "Bilim Kurgu / Fantastik,Yılbaşı Kitapları",
    "pages": 468,
    "binding": "Karton Kapak",
    "size": [
@@ -46724,7 +46714,7 @@
    "title": "Noel Şarkısı",
    "author": "Debbie Macomber",
    "imprint": "Epsilon Yayınevi",
-   "category": "Aşk Romanları",
+   "category": "Aşk Romanları,Yılbaşı Kitapları",
    "pages": 228,
    "binding": "Karton Kapak",
    "size": [
@@ -46748,7 +46738,7 @@
     "Kaybolan tutkular ve umulmadık bir aşk...",
     "Bazen hayatın ritmini tek başına değil, beklenmedik bir düetle yakalarsın."
    ],
-   "status": "inactive"
+   "status": "active"
   },
   "9786254147852": {
    "title": "İlk Yıllar",
@@ -46785,7 +46775,7 @@
    "title": "Viski Tutkununun El Kitabı",
    "author": "Burkay Adalığ",
    "imprint": "Epsilon Yayınevi",
-   "category": "Yeme / İçme",
+   "category": "Yeme / İçme,Yılbaşı Kitapları",
    "pages": 176,
    "binding": "Fleksi Kapak",
    "size": [
@@ -47034,7 +47024,7 @@
    "title": "İtiraf Odası",
    "author": "Lia Middleton",
    "imprint": "Epsilon Yayınevi",
-   "category": "Polisiye / Gerilim",
+   "category": "Polisiye / Gerilim,Yılbaşı Kitapları",
    "pages": 324,
    "binding": "Karton Kapak",
    "size": [
@@ -47302,7 +47292,7 @@
    "title": "Ölüm Beni Bulana Dek",
    "author": "Holly Jackson",
    "imprint": "Epsilon Yayınevi",
-   "category": "Polisiye / Gerilim,Yan Boyama",
+   "category": "Polisiye / Gerilim,Yan Boyama,Yılbaşı Kitapları",
    "pages": 432,
    "binding": "Karton Kapak",
    "size": [
@@ -47365,7 +47355,7 @@
    "title": "Teknofeodalizm: Kapitalizmi Öldüren Neydi?",
    "author": "Yanis Varoufakis",
    "imprint": "Diplomat",
-   "category": "Ekonomi / Yönetim",
+   "category": "Ekonomi / Yönetim,Yılbaşı Kitapları",
    "pages": 240,
    "binding": "Karton Kapak",
    "size": [
@@ -48039,7 +48029,7 @@
    "title": "Karakter Tasarımı 2: Masallardan Yarına Büyük Deği",
    "author": "Mehmet Naci Dedeal",
    "imprint": "Epsilon Yayınevi",
-   "category": "Sanat",
+   "category": "Sanat,Yılbaşı Kitapları",
    "pages": 370,
    "binding": "Karton Kapak",
    "size": [
@@ -48312,7 +48302,7 @@
    "title": "Ekonominin Temelleri: Sağduyulu Bir R",
    "author": "Thomas Sowell",
    "imprint": "Barometre",
-   "category": "Ekonomi / Yönetim",
+   "category": "Ekonomi / Yönetim,Yılbaşı Kitapları",
    "pages": 852,
    "binding": "Karton Kapak",
    "size": [
@@ -48407,7 +48397,7 @@
    "title": "Romantik Komedi Nasıl Yazılır?",
    "author": "Cristina Wolf",
    "imprint": "Epsilon Yayınevi",
-   "category": "Aşk Romanları,Yan Boyama",
+   "category": "Aşk Romanları,Yan Boyama,Yılbaşı Kitapları",
    "pages": 280,
    "binding": "Karton Kapak",
    "size": [
@@ -48437,7 +48427,7 @@
    "title": "Antikçağda Kadın Olmak",
    "author": "Asuman Kafaoğlu Büke",
    "imprint": "Kafka Kitap",
-   "category": "Araştırma /İnceleme",
+   "category": "Araştırma /İnceleme,Yılbaşı Kitapları",
    "pages": 176,
    "binding": "Karton Kapak",
    "size": [
@@ -48462,7 +48452,7 @@
    "title": "Dale Carnegie Seti 4 Kitap Set Kutulu",
    "author": "Dale Carnegie",
    "imprint": "Epsilon Yayınevi",
-   "category": "Kişisel Gelişim,SETLER",
+   "category": "Kişisel Gelişim,SETLER,Yılbaşı Kitapları",
    "pages": 986,
    "binding": "Karton Kapak",
    "size": [
@@ -48595,7 +48585,7 @@
    "title": "Geri Dönüyoruz 2",
    "author": "Mahir Ünsal Eriş, Töre Sivrioğlu",
    "imprint": "Kafka Kitap",
-   "category": "Araştırma /İnceleme",
+   "category": "Araştırma /İnceleme,Yılbaşı Kitapları",
    "pages": 112,
    "binding": "Amerikan",
    "size": [
@@ -48890,7 +48880,7 @@
    "title": "Ayın Peşinde",
    "author": "James Norbury",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 176,
    "binding": "Sert Kapak",
    "size": [
@@ -48949,7 +48939,7 @@
    "title": "Yatırımın Altın Kuralları - Düşünceli Yatırımcılar",
    "author": "Howard Marks",
    "imprint": "Barometre",
-   "category": "Ekonomi / Yönetim",
+   "category": "Ekonomi / Yönetim,Yılbaşı Kitapları",
    "pages": 264,
    "binding": "Karton Kapak",
    "size": [
@@ -49130,7 +49120,7 @@
    "title": "Var Mısın? Sert Kapak",
    "author": "Beyza Özaydın",
    "imprint": "Epsilon Yayınevi",
-   "category": "Gençlik",
+   "category": "Gençlik,Yılbaşı Kitapları",
    "pages": 564,
    "binding": "Şömizli Sert Kapak",
    "size": [
@@ -49210,7 +49200,7 @@
     "Geçmişin sırları yavaş yavaş çözülürken genç kadın, annesini bulmanın sandığı kadar basit olmadığını anlayacaktır. Çünkü bazen insanın aradığı yuva kan bağıyla değil; kitaplarla ve yanında kalmayı seçen insanlarla kurulur.",
     "Saklı Cevaplar Kütüphanesi, kaybolanların, yeniden başlayanların ve birbirlerinin hayatına fark etmeden ışık olan insanların sıcak ve dokunaklı hikâyesi."
    ],
-   "status": "inactive"
+   "status": "active"
   },
   "9786254148842": {
    "title": "Korkunç Harry Kim Korkar Hayaletlerden?",
@@ -49344,7 +49334,7 @@
    "title": "Kodex 2 Sert Kapak",
    "author": "R. Gaye Önel",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 568,
    "binding": "Şömizli Sert Kapak",
    "size": [
@@ -49413,7 +49403,7 @@
    "title": "Bir Noel Masalı",
    "author": "Debbie Macomber",
    "imprint": "Epsilon Yayınevi",
-   "category": "Aşk Romanları",
+   "category": "Aşk Romanları,Yılbaşı Kitapları",
    "pages": 184,
    "binding": "Amerikan",
    "size": [
@@ -49445,7 +49435,7 @@
    "title": "Gece Yarısı Resitali -Sert Kapak",
    "author": "Beyza Aksoy",
    "imprint": "Epsilon Yayınevi",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 496,
    "binding": "Şömizli Sert Kapak",
    "size": [
@@ -49548,7 +49538,7 @@
    "title": "Anadolu Ezoterizmi",
    "author": "Mehmet Altuğ Ersoy",
    "imprint": "Epsilon Yayınevi",
-   "category": "Tarih",
+   "category": "Tarih,Yılbaşı Kitapları",
    "pages": 576,
    "binding": "Amerikan",
    "size": [
@@ -49601,7 +49591,7 @@
     "Kameralar hâlâ kayıttayken Bel, annesi hakkındaki gerçeği ortaya çıkarmak ve Rachel Price'ın neden geri döndüğünü öğrenmek zorundadır.",
     "MİLYONLARCA OKURA ULAŞAN ÇOKSATAN YAZAR HOLLY JACKSON'DAN; HER SIRRIN YENİ BİR YALANA, HER CEVABIN YENİ BİR ŞÜPHEYE DÖNÜŞTÜĞÜ, SOLUKSUZ OKUNACAK MÜTHİŞ BİR GERİLİM."
    ],
-   "status": "inactive"
+   "status": "active"
   },
   "9786254148989": {
    "title": "Yarasa Çocuk Bat",
@@ -49640,7 +49630,7 @@
    "title": "Saftirik Gregin Günlüğü 21 - Güçlü Olan Kazansın",
    "author": "Jeff Kinney",
    "imprint": "Epsilon Yayınevi",
-   "category": "9 Yaş Üstü",
+   "category": "9 Yaş Üstü,Yılbaşı Kitapları",
    "pages": 224,
    "binding": "Sert Kapak",
    "size": [
@@ -49695,7 +49685,7 @@
     "Gelgelelim durum, Sherlock Holmes'un da tahayyül edebileceğinin ötesindedir. Kariyerinin henüz başında böylesine karanlık ve ölümcül bir mücadeleyle karşı karşıya kalır."
    ],
    "cut": true,
-   "status": "inactive"
+   "status": "active"
   },
   "9786254149023": {
    "title": "Aşk Mesaisi",
@@ -49729,7 +49719,7 @@
    "title": "Vital Bulgular (CİLTLİ)",
    "author": "Beyza Aksoy",
    "imprint": "Epsilon Yayınevi",
-   "category": "Gençlik",
+   "category": "Gençlik,Yılbaşı Kitapları",
    "pages": 472,
    "binding": "Şömizli Sert Kapak",
    "size": [
@@ -49904,7 +49894,7 @@
    "title": "Kanın Tadı",
    "author": "Hafsah Faizal",
    "imprint": "Nemesis Kitap",
-   "category": "Fantastik",
+   "category": "Fantastik,Yılbaşı Kitapları",
    "pages": 472,
    "binding": "Amerikan",
    "size": [
@@ -50060,7 +50050,7 @@
     "Ne var ki Daisy, onun sandığı gibi ilk zorlukta pes edecek biri değildir. Fil gübresi küreklerken de öfkeli bir kaplanın gözlerinin içine bakarken de mücadele etmeyi bırakmaz. Kalbini yıllardır kimseye açmamış olan Alex ise ilk kez yüreğinden başka hiçbir şeyi olmayan bir kadınla karşı karşıyadır.",
     "Kâğıt üzerinde başlayan bu evlilik, zamanla hiç beklemedikleri bir şeye dönüşür. Ve bu, ikisinin de sergilemeye hazır olmadığı bir numaradır."
    ],
-   "status": "active",
+   "status": "inactive",
    "added": "2026-12-07"
   },
   "9786255511003": {
@@ -52611,7 +52601,7 @@
    "title": "Nihan Kaya – 3 Kitaplık Set",
    "author": "Nihan Kaya",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Psikoloji,SETLER",
+   "category": "Psikoloji,SETLER,Yılbaşı Kitapları",
    "pages": 608,
    "binding": "Karton Kapak",
    "size": [
@@ -54435,7 +54425,7 @@
    "title": "Berrak Bir Görüş",
    "author": "Nicolas Bommarito",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Felsefe",
+   "category": "Felsefe,Yılbaşı Kitapları",
    "pages": 344,
    "binding": "Karton Kapak",
    "size": [
@@ -54667,7 +54657,7 @@
    "title": "Fluke",
    "author": "Brian Klaas",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Bilim,Psikoloji,Sosyoloji",
+   "category": "Bilim,Psikoloji,Sosyoloji,Yılbaşı Kitapları",
    "pages": 372,
    "binding": "Karton Kapak",
    "size": [
@@ -54804,7 +54794,7 @@
    "title": "Red Flag, Green Flag",
    "author": "Ali Fenwick",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Psikoloji,Psikiyatri",
+   "category": "Psikoloji,Psikiyatri,Yılbaşı Kitapları",
    "pages": 420,
    "binding": "Karton Kapak",
    "size": [
@@ -54843,7 +54833,7 @@
    "title": "Yeme Döngüsünü Kırmak",
    "author": "Judson Brewer",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Psikoloji",
+   "category": "Psikoloji,Yılbaşı Kitapları",
    "pages": 356,
    "binding": "Karton Kapak",
    "size": [
@@ -54883,7 +54873,7 @@
    "title": "Dünya Batıyı Nasıl Yarattı?",
    "author": "Josephine Quinn",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Tarih",
+   "category": "Tarih,Yılbaşı Kitapları",
    "pages": 546,
    "binding": "Karton Kapak",
    "size": [
@@ -55080,7 +55070,7 @@
    "title": "Filtredünya",
    "author": "Kyle Chayka",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Sosyoloji",
+   "category": "Sosyoloji,Yılbaşı Kitapları",
    "pages": 420,
    "binding": "Karton Kapak",
    "size": [
@@ -55204,7 +55194,7 @@
     "Çünkü bazen değişim, zihni susturmaktan değil, onu ilk kez gerçekten duymaktan başlıyor.",
     "\"Kaygı Döngüsünü Kırmak, Judson Brewer'ın bizzat geliştirdiği ve klinik olarak etkisi kanıtlanmış yöntemini adım adım sunuyor; kaygı, obsesif düşünceler, bağımlılık ve daha fazlasından zihni özgürleştirmeye yardımcı oluyor. Beyninizi daha sağlıklı biçimlerde yeniden şekillendirirken, zihninizin iç işleyişini daha derinden anlamanıza ve daha özgür, minnet dolu, bağlantılı ve neşeli bir yaşam sürmenize rehberlik ediyor.\""
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786255634733": {
    "title": "Hiç Bebek Bezi Takmış Bir Ayı Gördün mü?",
@@ -55681,7 +55671,7 @@
    "title": "Huysuz, Oyunbozan, Dahi Sert Kapak",
    "author": "Nevzat Aydın",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Biyografi / Otobiyografi",
+   "category": "Biyografi / Otobiyografi,Yılbaşı Kitapları",
    "pages": 476,
    "binding": "Şömizli Sert Kapak",
    "size": [
@@ -55743,13 +55733,13 @@
     "Psikanalitik Tanı, psikoterapistlere ve ruh sağlığı alanında eğitim görenlere sistemli ama kişinin özgünlüğüne yer bırakan bir değerlendirme çerçevesi sunuyor. Alana yeni girenler için güçlü bir başlangıç; deneyimli klinisyenler içinse vakalar üzerine yeniden düşünmeye çağıran bir başvuru kitabı.",
     "Tanı koymanın ötesinde, insanı daha derinlikli anlamak ve bu anlayışı terapötik çalışmaya taşımak isteyen herkes için!"
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786255634894": {
    "title": "Berbat Haritalar",
    "author": "Michael Howe",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Bilim,Mizah",
+   "category": "Bilim,Mizah,Yılbaşı Kitapları",
    "pages": 160,
    "binding": "Karton Kapak",
    "size": [
@@ -55776,7 +55766,7 @@
    "title": "Yeni Psikoloji",
    "author": "Adrian Furnham",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Psikoloji,Psikiyatri",
+   "category": "Psikoloji,Psikiyatri,Yılbaşı Kitapları",
    "pages": 388,
    "binding": "Amerikan",
    "size": [
@@ -55887,7 +55877,7 @@
    "title": "Ormanın Ötesi",
    "author": "Gus Gordon",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Çizgi Roman,Kişisel Gelişim",
+   "category": "Çizgi Roman,Kişisel Gelişim,Yılbaşı Kitapları",
    "pages": 192,
    "binding": "Amerikan",
    "size": [
@@ -56748,7 +56738,7 @@
    "title": "Soylu Vahşinin İzinde: Keşifler ve Bir Efsanenin D",
    "author": "Töre Sivrioğlu",
    "imprint": "Kafka Kitap",
-   "category": "Tarih",
+   "category": "Tarih,Yılbaşı Kitapları",
    "pages": 216,
    "binding": "Karton Kapak",
    "size": [
@@ -56803,7 +56793,7 @@
    "title": "Göbeklitepe Göstergebilimi",
    "author": "Göktuğ Halis",
    "imprint": "Kafka Kitap",
-   "category": "Tarih",
+   "category": "Tarih,Yılbaşı Kitapları",
    "pages": 136,
    "binding": "Karton Kapak",
    "size": [
@@ -56945,7 +56935,7 @@
    "title": "Ortaçağ Felsefesi",
    "author": "Loris Sturlese",
    "imprint": "Kafka Kitap",
-   "category": "Felsefe",
+   "category": "Felsefe,Yılbaşı Kitapları",
    "pages": 120,
    "binding": "Amerikan",
    "size": [
@@ -58841,7 +58831,7 @@
     "• Arkadaşlık • Sosyal sorumluluk",
     "• Çevre bilinci • Problem çözme"
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786256322714": {
    "title": "Gökten Üç Elma Düştü - Sihirli Yolculuk",
@@ -59703,7 +59693,7 @@
    "title": "55 Terapist",
    "author": "Sebastian Zimmermann",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Psikoloji",
+   "category": "Psikoloji,Yılbaşı Kitapları",
    "cover": "https://www.epsilonyayingrubu.com/Icerik/Gorsel/Urun/9786256466197.jpg",
    "description_tr": [
     "55 TERAPİST55 Psikoterapistin Seans Odası Sebastian Zimmermann Bir diğeriyle ilişkiye girmeye başladığımızda, kendimizle birlikte geçmişimiz de o ilişkiye dahil olur. Ötekiyle karşılaşınca, kendi merkeziliğimizden uzaklaşmak zorunda kalırız. Diğerine uzanış yüzeyden derine doğru ilerledikçe, çoğu zaman konfor bozucudur. Bir diğerine yaklaştıkça görmezden geldiğimiz, görmezden gelmek için sistemler kurduğumuz o kırgın, acılı, öfkeli, korkulu çekirdeğimizle karşılaşmaya başlarız. Özgürleşmek tam da bu riskin gövdesinde saklıdır. Şimdi ve burada olanı görmediğimizi, hissetmediğimizi bir yerlerimizle anlamaya başlamamız gerekir. Tam da bunu bir kişi, bir mekan ve bir zaman ile deneyimlemek için yola çıkar terapi. Bu yüzden başlarda hızla ve rahatla gittiğimiz asfalt yoldan çıkıp oramızı buramızı biraz da acıtan dikenlerin olduğu bir patika gibidir. Henüz görmediğimiz, göremediğimiz düşlerimiz vardır o ilişkinin ve odanın içinde. Geçmişten gelen, geleceğe giden bir kapsül olur çoğu zaman. Başlarda adeta güvenlik duygumuzu sarsan yerçekimsiz bir oda. Aslında kelimelerin, suskunlukların, eşyanın, kokunun ne kadarı oraya ve şimdiye, ne kadarı geçmişimize dair ayırt edemediğimiz bir yer. Tedirginliğimizi, bildiğimiz ve güvendiğimiz kadim aletlerimizle toparladığımızı düşünürüz. Ta ki yepyeni ve otantik yeni araçlarımızı yaratana kadar bunu sürdürürüz. Alet çantamız şimdi ve burada için olasılıklara kavuştuğunda onu \"o\", odayı da \"o oda\" olarak görmüşüzdür. Bir terapi odasında hiçbir şey kıpırdamasa bile her iki taraf için o ilişkideki oda başındakinden çok farklıdır. Hiç değişmeyen nesneler adeta değişmiştir: \"Bu daha önce burada mıydı?\", \"Bu resim yeni mi?\", Bu duvarın rengi ne zaman değişti?\" Biz değiştik, sen değiştin, sendeki ben, bendeki sen değişti. Şimdiye ve buraya geldik. Hem çok daha sıradan hem de çok daha görkemli artık bu oda ikimiz için. Biraz hüzünle, biraz kutlamayla kapıyı açıp çıkma vaktimiz geldi. — Cem Mumcu Yayınevi: Okuyan Usİngilizceden Çeviren: Damla AtamerOrijinal Adı: 50 ShrinksTürü: Psikoloji-PsikiyatriCilt Bilgisi: Sert KapakKağıt Bilgisi : 170 gr mat kuşeBasım Tarihi: Kasım 2023Basım Bilgisi: 1. BaskıSayfa Sayısı: 132Kitap Boyutları: 21 X 27ISBN No: 978-625-6466-19-7Barkod: 9786256466197"
@@ -61781,7 +61771,7 @@
     "The Baby Spot",
     "Temalar: duygular, özgüven, empati, hayalgücü ve yaratıcılık, doğa ve çevre bilinci, problem çözme becerileri, mizah."
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786256466913": {
    "title": "Dedektif Kediş ve Kayıp Ceviz",
@@ -63728,7 +63718,7 @@
    "title": "Noelde Buluşalım",
    "author": "Jenny Hale",
    "imprint": "Nemesis Kitap",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 264,
    "binding": "Karton Kapak",
    "size": [
@@ -64150,7 +64140,7 @@
    "description_tr": [
     "Gıda takviyeleri, doğru zamanda, doğru şekilde, doğru miktarda kullanıldığında bir yapbozun parçaları gibi birbirini tamamlar ve tahmin bile edemeyeceğiniz iyi sonuçlar doğurabilir. Ancak gelişigüzel kullanıldığında en iyi ihtimalle \"hiçbir fayda görmezsiniz\" ve boşa giden sadece \"paranız ve zamanınız\" olur. Diğer ihtimalle, karaciğer ve böbreklerinizi etkileyerek vücudunuzda bazı parametrelerin değişmesine sebep olabilir. Dr. Mustafa Kalkan'ın kaleme aldığı Akılcı ve Bilimsel Takviye Rehberi doğru takviye kullanımını öğrendiğinizde, küçük dokunuşlarla yaşam kalitenizi nasıl artırabileceğinizi, nasıl uzun ve sağlıklı yaşayabileceğinizi ve kendi kendinizin nasıl doktoru olabileceğinizi örneklerle anlatıyor. \"Bu kitabın kendinizin doktoru olma yolculuğunda önemli bir eşik olacağına inanıyorum. Sizden sonra, menopoz dönemindeki annenize, sigara içen babanıza, sık sık hastalanan eşinize, spor yapan ve internetten duyduğu her takviyeyi kullanan oğlunuza, sürekli migreni tuttuğu için kullanmadığı ilaç kalmayan kızınıza da okutmayı ihmal etmeyin...\""
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786256947283": {
    "title": "Her Yazın Ardından",
@@ -67180,7 +67170,7 @@
    "title": "İnsanın Anlam Arayışı-Sert Kapak",
    "author": "Viktor E. Frankl",
    "imprint": "Okuyan Us Yayınları",
-   "category": "Psikoloji",
+   "category": "Psikoloji,Yılbaşı Kitapları",
    "pages": 168,
    "size": [
     135,
@@ -67487,7 +67477,7 @@
    "description_tr": [
     "Bir Evin Gözünden Küçük Bir Çocuğun Büyüme ve Değişme Hikayesi Bir kızın büyüme yolculuğunu yazlık evinin gözünden anlatan Küçük Mavi Kulübe aile alışkanlıkları, nesillerarası değerlerin aktarımı, mevsim geçişlerinin ruhsallık üzerindeki etkilerinin yanı sıra beklemek, özlem duymak, kavuşmak ve aidiyet gibi temalar üzerine bizleri düşünmeye davet ediyor. İç ve dış dünyamız arasında geçiş alanı olan evlerimiz, bebeklikten yetişkinliğe tüm değişim ve dönüşüm dönemlerimize eşlik eden \"güvenli üs\" gibidir. Hepimiz için bazen keyif verici, bazen de hüzünlü deneyimlerle dolu olsa da kuşkusuz en değerli anılarımızın hafızalarımıza kaydolduğu ortak yaşam alanlarıdır aynı zamanda… Ev, kapsayıcı özelliği sayesinde düş kurabilmeye olanak sağlar. Küçük bir çocukken evin içinde oynanan oyunlarla gerçek hayattaki önemli karşılaşmalara ilk hazırlıklar yapılır. Gençlik yıllarında evin duvarları arzu nesnelerinin posterleriyle kaplanır, odaların içi kimlik arayışının sesi olan şarkılarla uğuldanır ve aynalar kendini keşfetmeye çalışan gencin beden yansımalarıyla dolup taşar. Yetişkinlikte ise önemli başlangıçların provalarının yapıldığı yere, aynı zamanda aile için de kıymetli bir habitata dönüşür. Bir de yazlık evler vardır… Kışlık evlere göre içerinin daha çok dışarı taştığı, dışarının da iç mekana katıldığı bu keyif veren yerler, yeni bir okul veya iş dönemine başlamadan önceki mola alanlarıdır. Ayrılırken hüzün veren ancak her yaz yeniden kavuşmanın heyecanın da kolay yitirilmediği bu iç ısıtan sığınaklar yaşamımızı gözden geçirebilmek adına bizlere her sene yeni şans verir. Tüm bu deneyimleri şiirsel hikayesinin içine sığdıran Küçük Mavi Kulübe, evlerimizle olan karşılıklı ilişkimizin farkına varmamıza yardımcı oluyor. Bir kızın büyüme yolculuğunu yazlık evinin gözünden anlatan bu sıradışı hikaye, kızın ve koydaki evinin birbirlerinden nasıl etkilendiklerini ve birbirlerinin gelişimlerine nasıl katkı sağladıklarını konu ediniyor. Bir evin bakışı ve hisleri üzerinden aile alışkanlıkları, nesillerarası değerlerin aktarımı, mevsim geçişlerinin ruhsallık üzerindeki etkilerinin yanı sıra beklemek, özlem duymak, kavuşmak ve aidiyet gibi temalar üzerine bizleri düşünmeye davet ediyor. Petek Halman Kara'nın önsözü ve Hayriye Selen İyicil'in şiirsel çevirisiyle bu kitap, kendi güvenli alanlarımız üzerine düşünmek ve bu konuda çocuklara farkındalık yaratmak adına değerli bir kaynak olacak."
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786257344258": {
    "title": "Kaygı Döngüsünü Kırmak",
@@ -67973,15 +67963,24 @@
    "imprint": "Okuyan Us Yayınları",
    "category": "Psikoloji",
    "pages": 196,
+   "binding": "A Bristol 230 gr.",
    "size": [
     135,
     195
    ],
    "published": "2022-04",
    "language": "Türkçe",
+   "original_title": "Dem Leben Antwort geben",
+   "original_language": "Almanca",
+   "translators": [
+    "Duygu Bolut"
+   ],
+   "editors": [
+    "Ayça Dilara Gerçek"
+   ],
    "cover": "https://www.epsilonyayingrubu.com/Icerik/Gorsel/Urun/9786257344470.jpg",
    "description_tr": [
-    "“Belki de yaşamın bana sundukları yüzünden böyleyimdir. Herkese de tekrar tekrar, kendi hayatımda prensip olarak benimsediğim şeyi yapmalarını öneririm: Eğer başıma kötü bir şey gelirse diz çöker (tabii gerçekten değil, diz çöktüğümü hayal ederim sadece) ve gelecekte bundan daha kötüsünün olmamasını dilerim tüm kalbimle.” Dünya çapında milyonlarca satan eseri İnsanın Anlam Arayışı ile hem İkinci Dünya Savaşı sırasında toplama kamplarında yaşadığı deneyimleri anlatan hem de kurucusu olduğu logoterapinin ilkelerini paylaşan Viktor E. Frankl, bu defa kendi kaleminden yaşam öyküsüyle karşınızda… Frankl, anlam merkezli psikoterapinin yolundan ilerleyerek ailesinin evini, Sigmund Freud ve Alfred Adler ile ilk temaslarını, intihara meyilli gençlerle yaptığı çalışmaları, Nazilere direnişini, sürgünü ve hayatının çoğunu geçirdiği Viyana’ya dönüşünü yalın bir dille anlatıyor. Tüm kayıplarına, acılarına ve anlam arayışı esnasında yaşadıklarına rağmen iyimserlik etrafında şekillenen hayatını aynı zamanda aile arşivinden fotoğraflarla tamamlıyor. Hayatın size sorduğu soruları yanıtlamak zorunda kaldığınızda ve bu sorulara ancak kendi varlığınızın sorumluluğunu alarak cevap verebileceğinizi anladığınızda Yaşamı Karşılamak: Anlam Arayışı Üzerine Bir Otobiyografi rehberiniz olacak."
+    "\"Belki de yaşamın bana sundukları yüzünden böyleyimdir. Herkese de tekrar tekrar, kendi hayatımda prensip olarak benimsediğim şeyi yapmalarını öneririm: Eğer başıma kötü bir şey gelirse diz çöker (tabii gerçekten değil, diz çöktüğümü hayal ederim sadece) ve gelecekte bundan daha kötüsünün olmamasını dilerim tüm kalbimle.\" Dünya çapında milyonlarca satan eseri İnsanın Anlam Arayışı ile hem İkinci Dünya Savaşı sırasında toplama kamplarında yaşadığı deneyimleri anlatan hem de kurucusu olduğu logoterapinin ilkelerini paylaşan Viktor E. Frankl, bu defa kendi kaleminden yaşam öyküsüyle karşınızda… Frankl, anlam merkezli psikoterapinin yolundan ilerleyerek ailesinin evini, Sigmund Freud ve Alfred Adler ile ilk temaslarını, intihara meyilli gençlerle yaptığı çalışmaları, Nazilere direnişini, sürgünü ve hayatının çoğunu geçirdiği Viyana'ya dönüşünü yalın bir dille anlatıyor. Tüm kayıplarına, acılarına ve anlam arayışı esnasında yaşadıklarına rağmen iyimserlik etrafında şekillenen hayatını aynı zamanda aile arşivinden fotoğraflarla tamamlıyor. Hayatın size sorduğu soruları yanıtlamak zorunda kaldığınızda ve bu sorulara ancak kendi varlığınızın sorumluluğunu alarak cevap verebileceğinizi anladığınızda Yaşamı Karşılamak: Anlam Arayışı Üzerine Bir Otobiyografi rehberiniz olacak."
    ],
    "status": "active"
   },
@@ -69327,7 +69326,7 @@
     "Hollywood sokaklarında vahşice öldürülen ve bedeni bir çöp kutusuna bırakılan on beş yaşındaki Daisy Clayton vakası çözülememiştir.",
     "Ballard, Daisy'ye ne olduğunu öğrenmek ve katili adalete teslim etmek için Bosch ile güçlerini birleştirir. İki dedektif soruşturma boyunca zaman zaman sarsıntılar yaşasalar da birbirlerine güvenirler. Ancak vaka beklenmedik olaylarla tehlikeli bir hal aldığında bu ortaklık devam edebilecek midir?"
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786257359054": {
    "title": "Var Böyle Tipler - Ciltli",
@@ -70512,7 +70511,7 @@
    "title": "Bir Tesadüftü Aşk",
    "author": "Sophie Cousens",
    "imprint": "Nemesis Kitap",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "cover": "https://www.epsilonyayingrubu.com/Icerik/Gorsel/Urun/9786257359702.jpg",
    "description_tr": [
     "Bir Tesadüftü Aşk Sophie CousensBir Tesadüftü Aşk yeni yıl ışıltısıyla dolu, romantik bir hikâye;sıcak çikolata ve battaniyenin eşlik edeceği mükemmel bir arkadaş. Josie Silver Minnie'nin talihsizliklerinin tek sebebi, hiç tanışmadığıQuinn Hamilton adındaki bir adamdır. İkisi de otuz yıl önce aynı anda, aynı hastanede dünyaya gözlerini açmıştır ve Quinn, aslında Minnie'ye ait ismi çalmıştır. Şanssızlıkları daha doğduğu gün başlayan genç kadın için o zamandan bu yana her doğum gününün felaketlerle geçmesi hiç şaşırtıcı değildir. Minnie bir yılbaşı partisinde her şeyin suçlusu olarak gördüğü Quinn'le karşılaşınca, ondan çok etkilenir ve talihin sonunda yüzüne güldüğünü düşünür. Farklı dünyalara ait olmalarına rağmen sık sık karşılaşmaya başlamaları, daha fazlasını istemelerine neden olur. Belki de aşka bir şans vermenin zamanı gelmiştir."
@@ -70691,7 +70690,7 @@
     "Adam'ın bakış açısından ek bir bölüm ve Lili Reinhart'ın önsözüyle, film",
     "uyarlamasına özel baskı."
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786257359801": {
    "title": "Büyük Kaşifler Atlası",
@@ -73608,7 +73607,7 @@
    "title": "Noel Günleri",
    "author": "Jeanette Winterson",
    "imprint": "Kafka Kitap",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 272,
    "size": [
     135,
@@ -74367,7 +74366,7 @@
    "title": "Savaşın, Yıkımın ve Yeniden Doğuşun Ressamı: Otto",
    "author": "Uwe M. Schneede",
    "imprint": "Kafka Kitap",
-   "category": "Sanat Tarihi",
+   "category": "Sanat Tarihi,Yılbaşı Kitapları",
    "pages": 136,
    "binding": "Amerikan",
    "size": [
@@ -79347,7 +79346,7 @@
    "title": "Çalınan Kimlik",
    "author": "Nora Roberts",
    "imprint": "Nemesis Kitap",
-   "category": "Polisiye / Gerilim",
+   "category": "Polisiye / Gerilim,Yılbaşı Kitapları",
    "pages": 584,
    "binding": "Amerikan",
    "size": [
@@ -79466,7 +79465,7 @@
    "title": "10 Numaralı Odanın Gizemi",
    "author": "Seraphina Nova Glass",
    "imprint": "Nemesis Kitap",
-   "category": "Polisiye / Gerilim",
+   "category": "Polisiye / Gerilim,Yılbaşı Kitapları",
    "pages": 328,
    "binding": "Karton Kapak",
    "size": [
@@ -79523,7 +79522,7 @@
    "title": "Emily Wildeın Kayıp Öyküler Derlemesi",
    "author": "Heather Fawcett",
    "imprint": "Nemesis Kitap",
-   "category": "Bilim Kurgu / Fantastik",
+   "category": "Bilim Kurgu / Fantastik,Yılbaşı Kitapları",
    "pages": 360,
    "binding": "Karton Kapak",
    "size": [
@@ -79581,7 +79580,7 @@
    "title": "Canım Kızlar",
    "author": "Sally Hepworth",
    "imprint": "Nemesis Kitap",
-   "category": "Polisiye / Gerilim",
+   "category": "Polisiye / Gerilim,Yılbaşı Kitapları",
    "pages": 354,
    "binding": "Amerikan",
    "size": [
@@ -79768,7 +79767,7 @@
     "Ama bazı deneyler kontrolden çıkar. Bazı sınırlar aşılmak içindir. Ve kalp, kurallara uymayı reddeden en tehlikeli değişkendir.",
     "\"Aramızda aşk yok.\" En azından kendilerine söyledikleri bu."
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786259100968": {
    "title": "Annemin Evi",
@@ -79829,7 +79828,7 @@
     "2022 Uluslararası Booker Ödülü kısa listesine giren Bora Chung, çağdaş Kore edebiyatının en özgün ve sarsıcı seslerinden biri. Bilimkurguyu psikolojik gerilim ve toplumsal eleştiriyle ustalıkla buluşturan yazar, Acının Peşindekiler'de insan bedeninin sınırlarını, inancın karanlık yüzünü ve acının gerçek anlamını sorguluyor.",
     "Karanlık, rahatsız edici ve uzun süre zihninizden çıkmayacak bir roman."
    ],
-   "status": "active",
+   "status": "inactive",
    "added": "2026-12-10"
   },
   "9786259100982": {
@@ -80430,7 +80429,7 @@
    "title": "Aşık Erkekler Bir Kış Gecesi",
    "author": "Lyssa Kay Adams",
    "imprint": "Nemesis Kitap",
-   "category": "Roman,Yan Boyama",
+   "category": "Roman,Yan Boyama,Yılbaşı Kitapları",
    "pages": 384,
    "binding": "Karton Kapak",
    "size": [
@@ -80551,7 +80550,7 @@
    "title": "Tilki Kadın",
    "author": "Yangsze Choo",
    "imprint": "Nora Kitap",
-   "category": "Roman,Bilim Kurgu / Fantastik",
+   "category": "Roman,Bilim Kurgu / Fantastik,Yılbaşı Kitapları",
    "pages": 496,
    "binding": "Karton Kapak",
    "size": [
@@ -80647,7 +80646,7 @@
    "title": "Büyücünün Kızı",
    "author": "H. G. Parry",
    "imprint": "Nemesis Kitap",
-   "category": "Bilim Kurgu / Fantastik,Yan Boyama",
+   "category": "Bilim Kurgu / Fantastik,Yan Boyama,Yılbaşı Kitapları",
    "pages": 456,
    "binding": "Karton Kapak",
    "size": [
@@ -80708,7 +80707,7 @@
    "title": "James",
    "author": "Percival Everett",
    "imprint": "Nemesis Kitap",
-   "category": "Roman",
+   "category": "Roman,Yılbaşı Kitapları",
    "pages": 320,
    "binding": "Karton Kapak",
    "size": [
@@ -80752,7 +80751,7 @@
     "\"James, başlı başına büyük bir başarıdır... Öğretmenlerin Huckleberry Finn'in Maceraları'nı James'i de yanına eklemeden ödev olarak verecekleri bir gelecek hayal edemiyorum...\"",
     "—The Chicago Tribune —The Chicago Tribune"
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786259314204": {
    "title": "Zihin Dönüşümü",
@@ -81010,7 +81009,7 @@
    "title": "Not: Senden Nefret Ediyorum",
    "author": "Lauren Connolly",
    "imprint": "Nemesis Kitap",
-   "category": "Roman,Yan Boyama",
+   "category": "Roman,Yan Boyama,Yılbaşı Kitapları",
    "pages": 464,
    "binding": "Karton Kapak",
    "size": [
@@ -81417,7 +81416,7 @@
    "title": "Her Şeyin Şafağı",
    "author": "David Graeber,David Wengrow",
    "imprint": "Diplomat",
-   "category": "Araştırma /İnceleme",
+   "category": "Araştırma /İnceleme,Yılbaşı Kitapları",
    "pages": 852,
    "binding": "Karton Kapak",
    "size": [
@@ -81450,7 +81449,7 @@
    "title": "Coğrafya Mahkûmları",
    "author": "Tim Marshall",
    "imprint": "Diplomat",
-   "category": "Araştırma /İnceleme",
+   "category": "Araştırma /İnceleme,Yılbaşı Kitapları",
    "pages": 292,
    "binding": "Amerikan",
    "size": [
@@ -81483,7 +81482,7 @@
    "title": "Devletler Nasıl Düşünür - Dış Politikanın Rasyonel",
    "author": "John J. Mearsheimer,Sebastian Rosato",
    "imprint": "Diplomat",
-   "category": "Siyaset",
+   "category": "Siyaset,Yılbaşı Kitapları",
    "pages": 312,
    "binding": "Karton Kapak",
    "size": [
@@ -81521,7 +81520,7 @@
    "title": "Çin Yüzyılına Doğru",
    "author": "Sadık Usta",
    "imprint": "Diplomat",
-   "category": "Araştırma /İnceleme",
+   "category": "Araştırma /İnceleme,Yılbaşı Kitapları",
    "pages": 540,
    "binding": "Amerikan",
    "size": [
@@ -81649,7 +81648,7 @@
    "title": "1927 Yazı - Amerika",
    "author": "Bill Bryson",
    "imprint": "Diplomat",
-   "category": "Tarih",
+   "category": "Tarih,Yılbaşı Kitapları",
    "pages": 592,
    "binding": "Karton Kapak",
    "size": [
@@ -83382,7 +83381,7 @@
     "Hamilelik Hazırlığı ve Dönemi: Hamilelik öncesi hazırlık, hamilelik süreci, bebek odası düzenlemeleri, hamilelikte beslenme, nefes egzersizleri ve hamile egzersizleri gibi konular detaylı bir şekilde ele alınmaktadır. Doğum ve Sonrası: Doğum süreci, doğum sonrası beslenme, loğusalık dönemi, doğum sonrası egzersizler, bebek egzersizleri ve yenidoğan bakımı gibi önemli başlıklar kapsamlı bir şekilde açıklanır.",
     "Bebek Bakımı: Emzirme, aşılar, hastalıklar, seyahat, bebek ağlaması, uyku düzeni, gaz sorunu, bebek masajı, alt değiştirme, banyo, tırnak kesimi, kardeşler arası ilişki, oyun ve arkadaşlar, yürüme, evde güvenlik önlemleri ve ilkyardım gibi konulara da yer verilmektedir."
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9786259663210": {
    "title": "Başarının Pin Kodu",
@@ -87427,7 +87426,7 @@
    "title": "Aşık Erkekler-Kutulu Set 5 Kitap",
    "author": "Lyssa Kay Adams",
    "imprint": "Nemesis Kitap",
-   "category": "Aşk Romanları,SETLER,Yan Boyama",
+   "category": "Aşk Romanları,SETLER,Yan Boyama,Yılbaşı Kitapları",
    "pages": 1792,
    "binding": "Karton Kapak",
    "size": [
@@ -87492,7 +87491,7 @@
    "title": "Büyü Dükkanı",
    "author": "Yeşim Türköz",
    "imprint": "Epsilon Yayınevi",
-   "category": "Kişisel Gelişim",
+   "category": "Kişisel Gelişim,Yılbaşı Kitapları",
    "pages": 136,
    "size": [
     135,
@@ -87508,7 +87507,7 @@
     "sizi bu soruya hazırlıklı olmaya çağırıyor!",
     "Büyü Dükkânı, hayatta istenebilecek her şeyin var olduğu, mucizevi alışverişlerin gerçekleştiği bir mekândır. Ünü ülkenin dört bir tarafına yayılmış olan bu dükkâna gelen müşterilerin tek bir hedefi vardır: Kendilerine her şeyin vaat edildiği bu yerden, hayatta en çok istedikleri şeyi almadan ayrılmamak... Kimisi geçmiş yıllarını geri almak, kimi büyük bir aşk yaşamak, kimi de korkularından kurtulmak için oradadır. İsteklerine biçilen bedeli ödemeye çoktan hazırdırlar. Ancak Büyü Dükkânı´ndaki alışverişler kolay değildir. Çünkü usta satıcının bir kuralı vardır: Müşterisini dükkândan alabileceği en iyi şeyle göndermek... Yaşlı adam ile müşterileri arasında geçen sıkı pazarlıklar, hayata dair önemli sorgulamalar içermektedir."
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9789944821063": {
    "title": "İç Dünya Oyunları",
@@ -88312,7 +88311,7 @@
    "description_tr": [
     "Greg'in başı dertte. Okul malına zarar verildi ve bir numaralı şüpheli de bizim Greg. Ama işin tuhaf yanı, Greg masum. En azından, masum sayılır. Herkes onun üzerine giderken, birden şiddetli bir kar fırtınası patlak veriyor. Heffley ailesi de evde mahsur kalıyor. Greg, karların erimesi halinde başına gelecekleri biliyor ama hangi ceza tatil boyunca ailenle eve hapsolmaktan daha kötü olabilir ki? OKUYUCULAR, SAFTİRİK GREG'İN GÜNLÜĞÜ'NE BAYILIYOR! USA Today, Publishers Weekly, Wall Street Journal ve #1New York Times çok satanlar listelerinin vazgeçilmezi olan seri ile ilgili övgüler: \"Saftirik serisinin yaratıcısı Jeff Kinney, kitapların sihirbazı.\" --Parade dergisi \"Saftirik Greg'in Günlü¤ü serisi, günümüzde yayıncılığın büyük balığı.\" --The Hollywood Reporter \"Saftirik çılgınlığı dünyayı sarsıyor.\" --Time dergisi \"Bugüne kadar yayınlanmış en başarılı çocuk dizilerinden biri.\" --The Washington Post"
    ],
-   "status": "active"
+   "status": "inactive"
   },
   "9789944824705": {
    "title": "Güz Davulları Kısım 1",
@@ -89828,7 +89827,7 @@
    "description_tr": [
     "Dünyanın Merkezine YolculukSayfa Sayısı: 160Baskı Yılı: 2015Dili: Türkçe"
    ],
-   "status": "inactive"
+   "status": "active"
   },
   "9789944829168": {
    "title": "Notre Dame'in Kamburu (Sert Kapak)",
@@ -90396,7 +90395,7 @@
    "title": "Taht Oyunları Set 9 Kitap Set",
    "author": "George R. R. Martin",
    "imprint": "Epsilon Yayınevi",
-   "category": "Fantastik,SETLER",
+   "category": "Fantastik,SETLER,Yılbaşı Kitapları",
    "pages": 1,
    "size": [
     135,
