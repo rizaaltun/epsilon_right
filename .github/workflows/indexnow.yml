@@ -1,0 +1,42 @@
+name: Tell Bing about changed pages
+# After the site is rebuilt (the admin panel, a merge, the daily build) or the
+# catalogue is updated, sends the addresses of the pages that changed since the
+# last list to IndexNow (Bing, Yandex, Naver, Seznam…). See _src/tools/indexnow.py.
+# It only reads the repository: it commits nothing, and if it fails the site isn't
+# affected; the next run sends the same pages.
+on:
+  workflow_run:
+    workflows: ['Build site from content', 'Update the international catalogue']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  send:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Send the changed pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The commit of the last list sent; the first time, the site of a day ago.
+          since=$(gh run list --workflow indexnow.yml --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
+          if [ -z "$since" ] || ! git merge-base --is-ancestor "$since" HEAD; then
+            since=$(git rev-list -1 --first-parent --before='1 day ago' HEAD)
+          fi
+          echo "since $since"
+          python _src/tools/indexnow.py --since "$since"

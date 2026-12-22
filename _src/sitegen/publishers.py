@@ -149,7 +149,10 @@ def render(ctx, slug: str) -> tuple:
     if pub.get("website"):
         org["sameAs"] = pub["website"]
     fallback = f'{pub["name"]} — {_summary(pub)} {len(books)} titles available for translation rights.'
-    meta = seo.Seo(path=path, title=seo.share_title(pub, pub["name"]), description=seo.describe(pub, pub.get("summary"), fallback),
+    description = seo.fuller(pub, seo.describe(pub, pub.get("summary"), fallback),
+                             "See the covers, authors and rights information of each book.",
+                             "See each book's cover, author and rights.", "Rights enquiries welcome.")
+    meta = seo.Seo(path=path, title=seo.share_title(pub, pub["name"]), description=description,
                    jsonld=[org, seo.breadcrumbs(ctx, [("Home", ""), ("Publishers", "publishers/"), (pub["name"], path)])])
     return path, shell.page(r, path, ctx.settings, seo.title_html(ctx, pub, pub["name"]), main,
                             seo_html=seo.head_tags(ctx, meta))

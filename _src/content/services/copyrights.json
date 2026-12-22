@@ -11,5 +11,6 @@
   ],
   "image": "/assets/images/demo/scene-01.jpg",
   "hero_image": "/assets/images/demo/scene-03.jpg",
-  "order": 1
+  "order": 1,
+  "seo_description": "Territory-by-territory rights representation for authors and publishers, from the submission plan and negotiation to the signed contract."
 }

@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from .html import esc
 
 DESCRIPTION_LIMIT = 158
+DESCRIPTION_MIN = 120   # Bing reports shorter meta descriptions as too short
 
 
 def clip(text: str, limit: int = DESCRIPTION_LIMIT) -> str:
@@ -141,6 +142,24 @@ def describe(item: dict, *fallbacks) -> str:
         if text and str(text).strip():
             return clip(str(text))
     return ""
+
+
+def fuller(item: dict, text: str, *sentences) -> str:
+    """A derived description under DESCRIPTION_MIN characters, filled up with the given
+    sentences in order: each one that still fits is added until it is long enough.
+    An SEO description written in the panel is never changed."""
+    if item.get("seo_description"):
+        return text
+    for sentence in sentences:
+        if len(text) >= DESCRIPTION_MIN:
+            break
+        sentence = clip(sentence, 10_000)
+        if not sentence or sentence.rstrip(".").lower() in text.lower():
+            continue
+        joined = f"{text}{'' if not text or text[-1] in '.!?…' else '.'} {sentence}".strip()
+        if len(joined) <= DESCRIPTION_LIMIT:
+            text = joined
+    return text
 
 
 LANGUAGES = {"turkish": "tr", "english": "en", "arabic": "ar", "russian": "ru", "german": "de", "french": "fr"}
