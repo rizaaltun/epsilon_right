@@ -176,8 +176,36 @@ def age_range(age_group: str):
 
 # ---- site-wide files -------------------------------------------------------
 
-def sitemap(ctx, paths: list) -> str:
-    entries = "".join(f"<url><loc>{esc(url(ctx, p))}</loc></url>\n" for p in sorted(paths, key=lambda p: (p.count("/"), p)))
+def substance(page: str) -> str:
+    """What a visitor reads on a page: its title, description, <main> and book list
+    (the catalogue's). Menus, footer and the ?v=… of style sheets don't count."""
+    parts = re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>|<main.*?</main>|<script type="application/json".*?</script>',
+                       page, re.S)
+    return re.sub(r"\?v=[\w.]+", "", "\n".join(parts))
+
+
+def last_modified(ctx, files: dict, on_disk, today: str) -> dict:
+    """{page path: date} for the sitemap. The dates live in sitemap.xml itself: a page
+    keeps its date there until its substance differs from the page on disk, then gets
+    today's. ``on_disk(rel)`` returns a file's current text, or None."""
+    known = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", on_disk("sitemap.xml") or ""))
+    dates = {}
+    for rel, text in files.items():
+        if not rel.endswith("index.html"):
+            continue
+        path = rel[: -len("index.html")]
+        current = on_disk(rel)
+        if current is None or (current != text and substance(current) != substance(text)):
+            dates[path] = today
+        else:
+            dates[path] = known.get(esc(url(ctx, path)), "")
+    return dates
+
+
+def sitemap(ctx, dates: dict) -> str:
+    """sitemap.xml from {page path: date of its last change, or ""}."""
+    entries = "".join(f"<url><loc>{esc(url(ctx, p))}</loc>" + (f"<lastmod>{dates[p]}</lastmod>" if dates[p] else "") + "</url>\n"
+                      for p in sorted(dates, key=lambda p: (p.count("/"), p)))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n')
 

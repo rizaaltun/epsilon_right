@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from sitegen import (authors, blog, books, catalogues, content, events, meta, news, pages, publishers,  # noqa: E402
+from sitegen import (authors, blog, books, catalogues, content, dates, events, meta, news, pages, publishers,  # noqa: E402
                      samples, seo, services, shell, urunler, xlsx)
 
 
@@ -58,13 +58,17 @@ def generate(ctx) -> dict:
         out[path + "index.html"] = text
     out.update(urunler.render(ctx))
     out["assets/meta.json"] = meta.render(ctx)
-    page_paths = [rel[: -len("index.html")] for rel in out if rel.endswith("index.html")]
-    out["sitemap.xml"] = seo.sitemap(ctx, page_paths)
+    out["sitemap.xml"] = seo.sitemap(ctx, seo.last_modified(ctx, out, on_disk, dates.today().isoformat()))
     out["robots.txt"] = seo.robots(ctx)
     out["llms.txt"] = llms_txt(ctx)
     out["404.html"] = not_found(ctx)
     out.update(redirects(ctx))
     return out
+
+
+def on_disk(rel: str):
+    target = ROOT / rel
+    return target.read_text(encoding="utf-8") if target.exists() else None
 
 
 def redirects(ctx) -> dict:
