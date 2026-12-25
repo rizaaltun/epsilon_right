@@ -11,7 +11,7 @@ name: Update the international catalogue
 # the stock itself never reaches the site.
 # A cut-short XML (far fewer books than the page) changes nothing.
 # It saves only the catalogue's files (its book list, small covers and
-# international-catalogue/): the books never reach the site's own book pages,
+# international-catalogue/) and its date in sitemap.xml: the books never reach the site's own book pages,
 # /satis/ or any other page. The Pages source (main / root) and CNAME are not touched.
 on:
   workflow_dispatch:
@@ -59,6 +59,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A -- _src/content/urunler/b2b.json assets/images/urunler international-catalogue
           if ! git diff --cached --quiet; then
+            git add sitemap.xml   # the date of the catalogue's last change
             git commit -m "Catalogue: B2B XML of $(TZ=Europe/Istanbul date +%Y-%m-%d)"
             # Drop what the build changed elsewhere (a fair moving to "Past"):
             # build-site.yml saves that, and left here it would stop the pull.

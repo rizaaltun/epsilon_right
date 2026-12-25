@@ -54,6 +54,10 @@ A derived description shorter than 120 characters is filled up with the item's o
 facts (`seo.fuller`), since Bing reports short ones; one written in the panel is
 never changed.
 
+`sitemap.xml` gives each page the date its title, description or main content last
+changed (`seo.last_modified`). The dates are kept in `sitemap.xml` itself, so don't
+delete it; a change to menus, footer or styles alone doesn't touch them.
+
 After each publish `.github/workflows/indexnow.yml` sends the pages that changed to
 IndexNow (Bing and others) with `tools/indexnow.py`. The `<key>.txt` file at the
 site's root is its public key: don't delete it.
