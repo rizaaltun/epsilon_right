@@ -1,12 +1,17 @@
 """Tells Bing (and the other IndexNow search engines) which pages changed.
 
-    python _src/tools/indexnow.py --since <commit>             # wait until live, then send
-    python _src/tools/indexnow.py --since <commit> --dry-run   # only list the pages
+    python _src/tools/indexnow.py --since <commit>                 # wait until live, then send
+    python _src/tools/indexnow.py --since <commit> --follow main   # the same, up to main's latest commit
+    python _src/tools/indexnow.py --since <commit> --dry-run       # only list the pages
 
 Run by .github/workflows/indexnow.yml after each publish. IndexNow is for pages
 that are new, changed or deleted, never for the whole site, so this compares the
 pages of sitemap.xml between the two commits. A page where only the version of a
 style sheet or script changed (?v=…) is left out.
+
+Two publishes close together: GitHub Pages drops the first and publishes only the
+second, so the first version never goes live. With --follow the wait moves on to
+the newer commit and sends the pages of both.
 
 The key is the <key>.txt file at the site's root, whose only content is the key.
 It is public by design: it shows the search engines that the site itself sends
@@ -26,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ENDPOINT = "https://api.indexnow.org/indexnow"
 LIMIT = 10_000          # URLs in one request
-WAIT, PAUSE = 900, 20   # seconds to wait for GitHub Pages to publish, and between looks
+WAIT, PAUSE = 1200, 20  # seconds to wait for GitHub Pages to publish (indexnow.yml stops at 25 minutes), and between looks
 AGENT = {"User-Agent": "indexnow-client/1.0"}
 
 
@@ -80,17 +85,19 @@ def fetch(url: str) -> bytes:
         return b""
 
 
-def wait_until_live(live: dict, key_url: str, name: str) -> bool:
-    """True once the site serves the key and the new version of a changed page."""
+def is_live(live: dict, head: str, key_url: str, name: str) -> bool:
+    """True if the site serves the key and the new version of a changed page."""
     file, url = next(iter(live.items()), ("", ""))
-    want = at("HEAD", file).encode("utf-8") if file else b""
-    end = time.time() + WAIT
-    while True:
-        if fetch(key_url).strip() == name.encode() and (not file or fetch(url) == want):
-            return True
-        if time.time() > end:
-            return False
-        time.sleep(PAUSE)
+    return fetch(key_url).strip() == name.encode() and (not file or fetch(url) == at(head, file).encode("utf-8"))
+
+
+def latest(branch: str, head: str) -> str:
+    """The branch's latest commit on GitHub (`head` if GitHub doesn't answer)."""
+    try:
+        git("fetch", "-q", "origin", branch)
+        return git("rev-parse", "FETCH_HEAD").strip()
+    except subprocess.CalledProcessError:
+        return head
 
 
 def send(host: str, name: str, urls: list) -> int:
@@ -106,21 +113,31 @@ def send(host: str, name: str, urls: list) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Send the changed pages to IndexNow.")
     parser.add_argument("--since", required=True, help="the commit of the last list sent")
+    parser.add_argument("--follow", metavar="BRANCH", help="compare with this branch's latest commit on GitHub, not with HEAD")
     parser.add_argument("--dry-run", action="store_true", help="list the pages, send nothing")
     args = parser.parse_args()
 
-    live, gone = changed(args.since)
-    urls = [*live.values(), *gone][:LIMIT]
-    print(f"{len(live)} new or changed pages, {len(gone)} deleted")
-    for url in urls:
-        print(" ", url)
-    if not urls or args.dry_run:
-        return 0
-    name = key()
-    host = re.match(r"https?://([^/]+)", urls[0]).group(1)
-    if not wait_until_live(live, f"https://{host}/{name}.txt", name):
-        print("the new version isn't live yet; nothing sent, the next run sends these pages")
-        return 1
+    head, seen, end = "HEAD", None, time.time() + WAIT
+    while True:
+        if args.follow:
+            head = latest(args.follow, head)
+        if head != seen:   # the first look, or a newer publish
+            seen = head
+            live, gone = changed(args.since, head)
+            urls = [*live.values(), *gone][:LIMIT]
+            print(f"{head[:8]}: {len(live)} new or changed pages, {len(gone)} deleted", flush=True)
+            for url in urls:
+                print(" ", url, flush=True)
+            if not urls or args.dry_run:
+                return 0
+            name = key()
+            host = re.match(r"https?://([^/]+)", urls[0]).group(1)
+        if is_live(live, head, f"https://{host}/{name}.txt", name):
+            break
+        if time.time() > end:
+            print("the new version isn't live yet; nothing sent, the next run sends these pages")
+            return 1
+        time.sleep(PAUSE)
     status = send(host, name, urls)
     print(f"IndexNow answered {status}")   # 200 received, 202 received and the key is being checked
     return 0 if status in (200, 202) else 1

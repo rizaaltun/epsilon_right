@@ -39,4 +39,4 @@ jobs:
             since=$(git rev-list -1 --first-parent --before='1 day ago' HEAD)
           fi
           echo "since $since"
-          python _src/tools/indexnow.py --since "$since"
+          python _src/tools/indexnow.py --since "$since" --follow main
